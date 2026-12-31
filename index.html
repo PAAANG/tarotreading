@@ -3,12 +3,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="My Tarot">
 <meta property="og:description" content="Ask a question, shuffle and pick your cards.">
-<meta property="og:image" content="https://paaang.github.io/tarot-thumbnail.jpg">
+<meta property="og:image" content="https://paaang.github.io/tarotreading/tarot-thumbnail.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="description" content="Ask a question, shuffle and pick your cards.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://paaang.github.io/tarot-thumbnail.jpg">
+<meta name="twitter:image" content="https://paaang.github.io/tarotreading/tarot-thumbnail.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Tarot</title>
 <meta name="claude:search" content="A tarot reading app. Type a question, shuffle, pick one or three cards from the 78-card Rider–Waite deck, get a simple conclusion and keep a history of readings.">
@@ -403,7 +403,24 @@ const M={th:`เริ่มใหม่ กล้าลองเลย;ลง�
 nl:`fris beginnen, durf te springen;je kunt het waarmaken;vertrouw je gevoel;overvloed en zorg;stevigheid en leiding;leren van ervaring;liefde, kies met je hart;gas erop, winnen;rustige moed;even tijd voor jezelf;het tij keert;eerlijk en helder;pauze, kijk anders;einde dat iets opent;balans;vastzitten in gewoontes;plotselinge verandering;hoop;nog vaag, niet gaan piekeren;blijdschap en succes;wakker worden, het is tijd;rond en voltooid;inspiratie;plannen;groeien;feestje;competitie;erkenning;voet bij stuk houden;het gaat snel;veerkracht;te veel op je bord;nieuwsgierig;avontuur;warmte en lef;visie en leiding;nieuwe gevoelens;samen;vriendschap;beetje meh, nadenken;verlies of spijt;nostalgie;veel opties;weglopen;wens vervuld;gelukkig thuis;lief berichtje;romantiek, een aanbod;medeleven;emotioneel in balans;helderheid;lastige keuze;hartzeer;rust;ruzie;verdergaan;slim of stiekem;je voelt je vast;zorgen;pijnlijk einde;nieuwe ideeën;snel handelen;duidelijke grenzen;verstand en gezag;nieuwe kans;jongleren met prioriteiten;teamwork;vasthouden;zware tijd;gulheid;geduldig groeien;oefenen tot je het kunt;zelfstandig;blijvende zekerheid;iets nieuws leren;gestaag doorwerken;warme zorg;voorspoed`};
 const R={th:`ลังเล หรือใจร้อนไป;พลังกระจัดกระจาย ระวังโดนหลอก;ไม่ฟังเสียงในใจ;ให้จนเหนื่อย หรือคิดไม่ออก;เข้มงวด คุมเกินไป;แหกกรอบ หาทางของตัวเอง;ไม่บาลานซ์ คิดไม่ตรงกัน;หลงทิศ;ไม่มั่นใจในตัวเอง;โดดเดี่ยวเกินไป;ล่าช้า ไม่ยอมเปลี่ยน;ลำเอียง หนีความรับผิดชอบ;ยื้อเวลา;ยึดติดอดีต;สุดโต่ง ใจร้อน;กำลังหลุดพ้นแล้ว;เลี่ยงสิ่งที่ต้องเปลี่ยน;หมดหวังนิด ๆ;ความสับสนเริ่มคลี่คลาย;ความสุขมาช้าหน่อย;โทษตัวเอง;ยังมีเรื่องค้าง`,
 nl:`twijfel of roekeloos;verspreide energie, pas op voor trucs;je negeert je gevoel;te veel geven, geen inspiratie;te streng, te veel controle;je eigen weg gaan;uit balans;richting kwijt;twijfel aan jezelf;te veel alleen;vertraging;partijdig, niet eerlijk;blijven hangen;vasthouden aan vroeger;te veel, ongeduld;je breekt los;je ontwijkt wat moet veranderen;weinig vertrouwen;het wordt helderder;vreugde komt later;te streng voor jezelf;losse eindjes`};
-const meaning=c=>{const d=cards[c.i],m=M[lang]?.split(';')[c.i];if(!m)return c.r?d.down:d.up;return !c.r?m:c.i<22?R[lang].split(';')[c.i]:t('blocked or overdone: ')+m};
+// own reversed meaning for every suit card: Wands, Cups, Swords, Pentacles (Ace to King)
+const RM={en:[
+'delayed start, low spark;fear of the unknown, poor planning;setbacks to growth;tension at home, delayed celebration;avoiding conflict;feeling unrecognised;feeling overwhelmed, giving in;delays, frustration;worn out, on guard;letting go of a burden;lack of direction, hesitation;haste, short temper;self-doubt, jealousy;impulsive or controlling',
+'blocked feelings;imbalance, miscommunication;gossip, feeling left out;new interest, seeing the offer;recovering, moving forward;stuck in the past;clear choice after confusion;fear of leaving;unmet wishes, never satisfied;family tension, unmet expectations;emotional immaturity;moodiness, empty promises;neglecting your own needs;bottled-up or unstable emotions',
+'confusion, unclear thinking;indecision, truth coming out;healing from heartache;restlessness or burnout;making peace;hard to move on;coming clean, rethinking a plan;freeing yourself;worry easing, finding hope;slow recovery, the worst is over;all talk, hasty words;reckless rushing;cold or harsh judgement;misuse of power',
+'missed opportunity;overwhelmed, poor balance;weak teamwork;letting go or overspending;recovery after hard times;giving with strings attached;impatience, little reward;careless work, perfectionism;overspending, leaning on others;money or family instability;lack of focus, procrastination;stagnation, boredom;neglecting self-care;greed or poor money habits'],
+nl:[
+'uitgestelde start, weinig vonk;angst voor het onbekende, slecht plan;tegenslag in groei;spanning thuis, uitgesteld feest;conflict vermijden;je niet gezien voelen;overweldigd, opgeven;vertraging, frustratie;uitgeput, op je hoede;een last loslaten;geen richting, twijfel;haast, kort lontje;twijfel aan jezelf, jaloezie;impulsief of dwingend',
+'vastzittende gevoelens;disbalans, miscommunicatie;roddels, je buitengesloten voelen;nieuwe interesse, de kans weer zien;herstellen, vooruit kijken;vastzitten in het verleden;helder kiezen na verwarring;bang om weg te gaan;onvervulde wensen, nooit tevreden;spanning in de familie, teleurgestelde verwachtingen;emotioneel onvolwassen;wisselende buien, lege beloftes;eigen behoeften vergeten;opgekropte of wankele emoties',
+'verwarring, troebel denken;besluiteloos, de waarheid komt boven;herstel van verdriet;onrust of opgebrand;het bijleggen;moeilijk loslaten;eerlijk worden, plan herzien;jezelf bevrijden;zorgen nemen af, weer hoop;traag herstel, het ergste is voorbij;veel praten, overhaaste woorden;roekeloos haasten;koud of hard oordeel;misbruik van macht',
+'gemiste kans;overweldigd, uit balans;zwak teamwork;loslaten of te veel uitgeven;herstel na zware tijden;geven met voorwaarden;ongeduld, weinig resultaat;slordig werk, perfectionisme;te veel uitgeven, leunen op anderen;onzekerheid over geld of familie;weinig focus, uitstellen;stilstand, sleur;zelfzorg vergeten;hebzucht of slecht met geld'],
+th:[
+'เริ่มช้า ไฟยังไม่ติด;กลัวสิ่งที่ไม่รู้ วางแผนยังไม่ดี;การเติบโตสะดุด;ตึงเครียดในบ้าน งานฉลองเลื่อนออกไป;เลี่ยงความขัดแย้ง;รู้สึกไม่มีใครเห็นค่า;รับไม่ไหว อยากยอมแพ้;ล่าช้า หงุดหงิด;เหนื่อยล้า ระแวง;ปล่อยภาระลง;ไม่รู้จะไปทางไหน ลังเล;ใจร้อน วู่วาม;ไม่มั่นใจในตัวเอง ขี้หึง;หุนหันหรือชอบควบคุม',
+'ความรู้สึกถูกปิดกั้น;ไม่สมดุล สื่อสารผิดกัน;เรื่องนินทา รู้สึกถูกกันออก;เริ่มสนใจอีกครั้ง เห็นโอกาส;ฟื้นตัว เดินหน้าต่อ;ติดอยู่กับอดีต;เลือกได้ชัดหลังสับสน;กลัวที่จะเดินออกมา;ยังไม่สมหวัง ไม่พอใจสักที;ครอบครัวไม่ลงรอย ไม่เป็นอย่างที่หวัง;อารมณ์ยังไม่โต;อารมณ์แปรปรวน สัญญาลม ๆ;ละเลยความต้องการของตัวเอง;เก็บกดหรืออารมณ์ไม่มั่นคง',
+'สับสน คิดไม่ออก;ตัดสินใจไม่ได้ ความจริงเริ่มเผย;เยียวยาจากความเสียใจ;กระสับกระส่ายหรือหมดไฟ;คืนดีกัน;ยังก้าวต่อยาก;สารภาพความจริง คิดแผนใหม่;ปลดปล่อยตัวเอง;ความกังวลเบาลง เริ่มมีหวัง;ฟื้นช้า ๆ เรื่องร้ายที่สุดผ่านไปแล้ว;พูดมากกว่าทำ พูดไม่ทันคิด;รีบร้อนไม่ระวัง;ตัดสินอย่างเย็นชา;ใช้อำนาจในทางผิด',
+'พลาดโอกาส;งานล้นมือ จัดสมดุลไม่ได้;ทีมไม่เข้าขากัน;ยอมปล่อยหรือใช้เกินตัว;ฟื้นตัวหลังช่วงลำบาก;ให้แบบมีเงื่อนไข;ใจร้อน ผลตอบแทนน้อย;ทำงานลวก ๆ หรือจู้จี้เกินไป;ใช้เกินตัว พึ่งคนอื่นมาก;การเงินหรือครอบครัวไม่มั่นคง;ไม่มีสมาธิ ผัดวันประกันพรุ่ง;หยุดนิ่ง น่าเบื่อ;ลืมดูแลตัวเอง;โลภหรือจัดการเงินไม่ดี']};
+for(const k in RM)RM[k]=RM[k].join(';').split(';');
+const meaning=c=>{if(c.r&&c.i>=22)return (RM[lang]||RM.en)[c.i-22];const d=cards[c.i],m=M[lang]?.split(';')[c.i];if(!m)return c.r?d.down:d.up;return !c.r?m:c.i<22?R[lang].split(';')[c.i]:t('blocked or overdone: ')+m};
 const NAMES={th:['คนโง่','นักมายากล','นักบวชหญิง','จักรพรรดินี','จักรพรรดิ','พระสังฆราช','คู่รัก','รถศึก','พลัง','ฤๅษี','กงล้อแห่งโชคชะตา','ความยุติธรรม','คนแขวน','ความตาย','ความพอดี','ปีศาจ','หอคอย','ดวงดาว','ดวงจันทร์','ดวงอาทิตย์','การพิพากษา','โลก'],
 nl:['De Dwaas','De Magiër','De Hogepriesteres','De Keizerin','De Keizer','De Hiërofant','De Geliefden','De Zegewagen','Kracht','De Kluizenaar','Rad van Fortuin','Gerechtigheid','De Gehangene','De Dood','Gematigdheid','De Duivel','De Toren','De Ster','De Maan','De Zon','Het Oordeel','De Wereld']};
 const SUIT={th:['ไม้เท้า','ถ้วย','ดาบ','เหรียญ'],nl:['Staven','Bekers','Zwaarden','Pentakels']};
@@ -477,13 +494,15 @@ function rich(p,text){
 const downloading=(async()=>{try{return await window.claude.use('downloads')}catch(e){return {save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}}}})();
 async function resultImage(r){
  const W=1080,cv=document.createElement('canvas'),g=cv.getContext('2d'),F='px "Playfair Display","Noto Sans Thai",sans-serif';
- await document.fonts.ready;
- const imgs=await Promise.all(r.cards.map(async c=>{const im=new Image();im.src=HIRES[c.i][2];await im.decode();return im}));
- const seg=new Intl.Segmenter(undefined,{granularity:'word'});
+ await Promise.race([document.fonts.ready,new Promise(ok=>setTimeout(ok,2000))]);
+ // onload with a time limit: Safari's image.decode() can fail or never finish
+ const load=src=>new Promise((ok,no)=>{const im=new Image(),timer=setTimeout(()=>no(new Error('image timeout')),8000);im.onload=()=>{clearTimeout(timer);ok(im)};im.onerror=()=>{clearTimeout(timer);no(new Error('image error'))};im.src=src});
+ const imgs=await Promise.all(r.cards.map(async c=>{return load(HIRES[c.i][2])}));
+ const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:'word'}):{segment:x=>String(x).split(/(\s+)/).map(segment=>({segment}))};
  const wrap=(text,font,max)=>{g.font=font;return String(text).split('\n').flatMap(par=>{const out=[''];for(const {segment} of seg.segment(par)){const t=out[out.length-1]+segment;if(out[out.length-1]&&g.measureText(t).width>max)out.push(segment.trimStart());else out[out.length-1]=t}return out})};
  const labels=labelsOf(r),n=r.cards.length,gap=24,cw=n==3?240:n==2?330:380,ch=Math.round(cw*527/300),L=150,TW=W-2*L,ink='#3a1f12',brown='#6b442b';
  // the app's own frame art, read from the page so both builds share it
- const art=await Promise.all([...getComputedStyle(document.querySelector('main')).backgroundImage.matchAll(/url\("?([^")]+)"?\)/g)].map(async m=>{const im=new Image();im.src=m[1];try{await im.decode();return im}catch(e){return null}}));
+ const art=await Promise.all([...getComputedStyle(document.querySelector('main')).backgroundImage.matchAll(/url\("?([^")]+)"?\)/g)].map(async m=>{return load(m[1]).catch(()=>null)}));
  const [head,foot,side,paper]=art;
  const items=[];let y=455;
  const text=(t,size,bold,centre)=>{const font=(bold?'700 ':'400 ')+size+F;
@@ -523,7 +542,8 @@ async function resultImage(r){
   x+=cw+gap;
  });
  g.textAlign='center';g.fillStyle='#4a2c1a';g.font='22px system-ui,sans-serif';g.fillText('© 2026 Paeng. All rights reserved.',W/2,H-138);
- return new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('no image')),'image/jpeg',.9));
+ const bin=atob(cv.toDataURL('image/jpeg',.9).split(',')[1]);
+ return new Blob([Uint8Array.from(bin,ch=>ch.charCodeAt(0))],{type:'image/jpeg'});
 }
 async function showPicture(name,data,d){
  const w=(th,nl,en)=>({th,nl,en})[lang]||en;
@@ -548,7 +568,7 @@ function downloadButton(r,box){
  downloading.then(d=>{if(!d)return;wrap.hidden=false;
   b.onclick=async()=>{b.disabled=true;msg.textContent=t('Preparing your picture…');
    try{const name='my-tarot-'+r.t+'.jpg',data=await resultImage(r);if(window.claude)await d.save({filename:name,data});else await showPicture(name,data,d);msg.textContent=''}
-   catch(e){msg.textContent=t('The picture wasn’t saved. Tap the button to try again.')}
+   catch(e){msg.textContent=t('The picture wasn’t saved. Tap the button to try again.')+' ('+e.name+': '+e.message+')';msg.scrollIntoView({block:'center'})}
    b.disabled=false};
  });
 }
@@ -941,4 +961,4 @@ mute.onclick=()=>{quiet=!quiet;if(quiet)shuffleClip.pause();try{localStorage.set
 $('#open').onclick=()=>{const c=$('#cover');if(c.classList.contains('lift'))return;c.classList.add('lift');setTimeout(()=>{c.classList.add('opening');sparks($('#open'),45);$('main').inert=false;setTimeout(()=>c.remove(),1800)},950)};
 
 for(const at of ['main','#cover']){const c=document.createElement('small');c.className='copy';c.textContent='© 2026 Paeng. All rights reserved.';document.querySelector(at)?.append(c)}
-</script></body></html>
+</script><script>document.querySelectorAll('.copy').forEach(e=>e.textContent+=' · v6')</script></body></html>

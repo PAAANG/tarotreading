@@ -3,12 +3,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="My Tarot">
 <meta property="og:description" content="Ask a question, shuffle and pick your cards.">
-<meta property="og:image" content="https://paaang.github.io/tarot-thumbnail.jpg">
+<meta property="og:image" content="https://paaang.github.io/tarotreading/tarot-thumbnail.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="description" content="Ask a question, shuffle and pick your cards.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://paaang.github.io/tarot-thumbnail.jpg">
+<meta name="twitter:image" content="https://paaang.github.io/tarotreading/tarot-thumbnail.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Tarot</title>
 <meta name="claude:search" content="A tarot reading app. Type a question, shuffle, pick one or three cards from the 78-card Rider–Waite deck, get a simple conclusion and keep a history of readings.">
@@ -315,8 +315,8 @@ body main>.copy{bottom:calc(var(--w,100vw)*.127);color:#4a2c1a}
 
 <section id="read">
 <textarea id="q" maxlength="500" placeholder="What would you like to ask the cards?" aria-label="Your question"></textarea>
-<div class="row"><button data-n="2" aria-pressed="true" data-k="This or That">This or That</button><button data-n="1" data-yn aria-pressed="false" data-k="Yes or No">Yes or No</button></div>
-<div id="ab"><input id="optA" maxlength="80" placeholder="This: first choice" aria-label="First choice"><input id="optB" maxlength="80" placeholder="That: second choice" aria-label="Second choice"></div>
+<div class="row"><button data-n="1" aria-pressed="false" data-k="1 card">1 card</button><button data-n="3" aria-pressed="true" data-k="3 cards">3 cards</button><button data-n="2" aria-pressed="false" data-k="This or That">This or That</button><button data-n="1" data-yn aria-pressed="false" data-k="Yes or No">Yes or No</button></div>
+<div id="ab" hidden><input id="optA" maxlength="80" placeholder="This: first choice" aria-label="First choice"><input id="optB" maxlength="80" placeholder="That: second choice" aria-label="Second choice"></div>
 <div class="row"><button class="go" id="shuf">Shuffle the deck</button></div>
 <p id="hint" style="text-align:center"></p>
 <div id="deck"></div>
@@ -373,7 +373,7 @@ const D={
 'New reading':['ตั้งคำถามใหม่','Nieuwe lezing','New reading'],'History':['ประวัติคำทำนาย','Geschiedenis','History'],
 'q':['ตั้งจิตอธิษฐาน แล้วพิมพ์คำถามของคุณที่นี่...','Vertel, wat zit je dwars?','So, what’s on your mind?'],
 'optA':['ตัวเลือก A','Dit: je eerste optie','This: your first option'],'optB':['ตัวเลือก B','Dat: je tweede optie','That: your second option'],
-'1 card':['1 ใบ','1 kaart'],'3 cards':['3 ใบ','3 kaarten'],'This or That':['เลือก A หรือ B','Dit of dat'],'Yes or No':['ใช่ หรือ ไม่ใช่','Ja of nee'],
+'1 card':['ดูไพ่ 1 ใบ','1 kaart'],'3 cards':['ดูไพ่ 3 ใบ','3 kaarten'],'This or That':['เลือก A หรือ B','Dit of dat'],'Yes or No':['ใช่ หรือ ไม่ใช่','Ja of nee'],
 'Shuffle the deck':['สับไพ่','Schud de kaarten'],
 'Past':['อดีต','Verleden'],'Present':['ตอนนี้','Nu'],'Future':['อนาคต','Toekomst'],'Your card':['ไพ่ของคุณ','Jouw kaart'],'Your answer':['คำตอบของคุณ','Jouw antwoord'],'This':['ทางเลือก A','Dit'],'That':['ทางเลือก B','Dat'],
 ' (reversed)':[' (กลับหัว)',' (omgekeerd)'],'Outlook: ':['แนวโน้ม: ','Vooruitzicht: '],'positive':['ดีเลย','positief'],'challenging':['ต้องสู้หน่อย','best pittig'],'neutral':['กลาง ๆ','neutraal'],
@@ -382,7 +382,7 @@ const D={
 '🌞 Leaning positive':['🌞 แนวโน้มดีเลย','🌞 Ziet er goed uit','🌞 Looking good'],'🌧️ Leaning negative':['🌧️ ช่วงนี้อาจหนักหน่อยนะ','🌧️ Kan even lastig worden','🌧️ Might be a bit rough'],'⚖️ Mixed, could go either way':['⚖️ ครึ่ง ๆ ออกได้ทั้งสองทาง','⚖️ Kan beide kanten op','⚖️ Could go either way'],
 'Based on the cards you drew. For fun and reflection, not a certain result.':['ดูจากไพ่ที่คุณหยิบนะ เอาไว้คิดเล่น ๆ ไม่ใช่เรื่องแน่นอน','Op basis van jouw kaarten. Voor de lol en om na te denken, niks staat vast.','Just from the cards you pulled. For fun and food for thought, nothing’s set in stone.'],
 'For health, money or legal questions the cards don’t pick an answer. A professional can help you decide.':['เรื่องสุขภาพ เงิน หรือกฎหมาย ไพ่ไม่ตัดสินให้นะ ไปคุยกับผู้เชี่ยวชาญดีกว่า','Bij gezondheid, geld of juridische dingen kiezen de kaarten niet. Vraag even iemand die er verstand van heeft.','Health, money or legal stuff? The cards won’t pick for you. Go ask someone who really knows.'],
-'Your conclusion':['สรุปไพ่ที่ได้','Conclusie','Conclusion'],'Explain in easy words':['ตีความไพ่','Wat betekent dit?','Break it down for me'],
+'Your conclusion':['สรุปไพ่ที่ได้','Conclusie','Conclusion'],'Explain in easy words':['ตีความไพ่','Wat betekent dit?','Explain the cards'],
 'Reading the cards…':['สักครู่นะ กำลังดูให้…','Momentje, ik kijk even…','Hang on, having a look…'],
 'Couldn’t explain the cards right now. Try again in a moment.':['ตอนนี้อธิบายไม่ได้ ลองใหม่อีกทีนะ','Lukt nu even niet. Probeer het zo nog eens.'],
 '(This explanation couldn’t be saved.)':['(คำอธิบายนี้เซฟไม่ได้นะ)','(Deze uitleg kon niet bewaard worden.)'],
@@ -403,7 +403,24 @@ const M={th:`เริ่มใหม่ กล้าลองเลย;ลง�
 nl:`fris beginnen, durf te springen;je kunt het waarmaken;vertrouw je gevoel;overvloed en zorg;stevigheid en leiding;leren van ervaring;liefde, kies met je hart;gas erop, winnen;rustige moed;even tijd voor jezelf;het tij keert;eerlijk en helder;pauze, kijk anders;einde dat iets opent;balans;vastzitten in gewoontes;plotselinge verandering;hoop;nog vaag, niet gaan piekeren;blijdschap en succes;wakker worden, het is tijd;rond en voltooid;inspiratie;plannen;groeien;feestje;competitie;erkenning;voet bij stuk houden;het gaat snel;veerkracht;te veel op je bord;nieuwsgierig;avontuur;warmte en lef;visie en leiding;nieuwe gevoelens;samen;vriendschap;beetje meh, nadenken;verlies of spijt;nostalgie;veel opties;weglopen;wens vervuld;gelukkig thuis;lief berichtje;romantiek, een aanbod;medeleven;emotioneel in balans;helderheid;lastige keuze;hartzeer;rust;ruzie;verdergaan;slim of stiekem;je voelt je vast;zorgen;pijnlijk einde;nieuwe ideeën;snel handelen;duidelijke grenzen;verstand en gezag;nieuwe kans;jongleren met prioriteiten;teamwork;vasthouden;zware tijd;gulheid;geduldig groeien;oefenen tot je het kunt;zelfstandig;blijvende zekerheid;iets nieuws leren;gestaag doorwerken;warme zorg;voorspoed`};
 const R={th:`ลังเล หรือใจร้อนไป;พลังกระจัดกระจาย ระวังโดนหลอก;ไม่ฟังเสียงในใจ;ให้จนเหนื่อย หรือคิดไม่ออก;เข้มงวด คุมเกินไป;แหกกรอบ หาทางของตัวเอง;ไม่บาลานซ์ คิดไม่ตรงกัน;หลงทิศ;ไม่มั่นใจในตัวเอง;โดดเดี่ยวเกินไป;ล่าช้า ไม่ยอมเปลี่ยน;ลำเอียง หนีความรับผิดชอบ;ยื้อเวลา;ยึดติดอดีต;สุดโต่ง ใจร้อน;กำลังหลุดพ้นแล้ว;เลี่ยงสิ่งที่ต้องเปลี่ยน;หมดหวังนิด ๆ;ความสับสนเริ่มคลี่คลาย;ความสุขมาช้าหน่อย;โทษตัวเอง;ยังมีเรื่องค้าง`,
 nl:`twijfel of roekeloos;verspreide energie, pas op voor trucs;je negeert je gevoel;te veel geven, geen inspiratie;te streng, te veel controle;je eigen weg gaan;uit balans;richting kwijt;twijfel aan jezelf;te veel alleen;vertraging;partijdig, niet eerlijk;blijven hangen;vasthouden aan vroeger;te veel, ongeduld;je breekt los;je ontwijkt wat moet veranderen;weinig vertrouwen;het wordt helderder;vreugde komt later;te streng voor jezelf;losse eindjes`};
-const meaning=c=>{const d=cards[c.i],m=M[lang]?.split(';')[c.i];if(!m)return c.r?d.down:d.up;return !c.r?m:c.i<22?R[lang].split(';')[c.i]:t('blocked or overdone: ')+m};
+// own reversed meaning for every suit card: Wands, Cups, Swords, Pentacles (Ace to King)
+const RM={en:[
+'delayed start, low spark;fear of the unknown, poor planning;setbacks to growth;tension at home, delayed celebration;avoiding conflict;feeling unrecognised;feeling overwhelmed, giving in;delays, frustration;worn out, on guard;letting go of a burden;lack of direction, hesitation;haste, short temper;self-doubt, jealousy;impulsive or controlling',
+'blocked feelings;imbalance, miscommunication;gossip, feeling left out;new interest, seeing the offer;recovering, moving forward;stuck in the past;clear choice after confusion;fear of leaving;unmet wishes, never satisfied;family tension, unmet expectations;emotional immaturity;moodiness, empty promises;neglecting your own needs;bottled-up or unstable emotions',
+'confusion, unclear thinking;indecision, truth coming out;healing from heartache;restlessness or burnout;making peace;hard to move on;coming clean, rethinking a plan;freeing yourself;worry easing, finding hope;slow recovery, the worst is over;all talk, hasty words;reckless rushing;cold or harsh judgement;misuse of power',
+'missed opportunity;overwhelmed, poor balance;weak teamwork;letting go or overspending;recovery after hard times;giving with strings attached;impatience, little reward;careless work, perfectionism;overspending, leaning on others;money or family instability;lack of focus, procrastination;stagnation, boredom;neglecting self-care;greed or poor money habits'],
+nl:[
+'uitgestelde start, weinig vonk;angst voor het onbekende, slecht plan;tegenslag in groei;spanning thuis, uitgesteld feest;conflict vermijden;je niet gezien voelen;overweldigd, opgeven;vertraging, frustratie;uitgeput, op je hoede;een last loslaten;geen richting, twijfel;haast, kort lontje;twijfel aan jezelf, jaloezie;impulsief of dwingend',
+'vastzittende gevoelens;disbalans, miscommunicatie;roddels, je buitengesloten voelen;nieuwe interesse, de kans weer zien;herstellen, vooruit kijken;vastzitten in het verleden;helder kiezen na verwarring;bang om weg te gaan;onvervulde wensen, nooit tevreden;spanning in de familie, teleurgestelde verwachtingen;emotioneel onvolwassen;wisselende buien, lege beloftes;eigen behoeften vergeten;opgekropte of wankele emoties',
+'verwarring, troebel denken;besluiteloos, de waarheid komt boven;herstel van verdriet;onrust of opgebrand;het bijleggen;moeilijk loslaten;eerlijk worden, plan herzien;jezelf bevrijden;zorgen nemen af, weer hoop;traag herstel, het ergste is voorbij;veel praten, overhaaste woorden;roekeloos haasten;koud of hard oordeel;misbruik van macht',
+'gemiste kans;overweldigd, uit balans;zwak teamwork;loslaten of te veel uitgeven;herstel na zware tijden;geven met voorwaarden;ongeduld, weinig resultaat;slordig werk, perfectionisme;te veel uitgeven, leunen op anderen;onzekerheid over geld of familie;weinig focus, uitstellen;stilstand, sleur;zelfzorg vergeten;hebzucht of slecht met geld'],
+th:[
+'เริ่มช้า ไฟยังไม่ติด;กลัวสิ่งที่ไม่รู้ วางแผนยังไม่ดี;การเติบโตสะดุด;ตึงเครียดในบ้าน งานฉลองเลื่อนออกไป;เลี่ยงความขัดแย้ง;รู้สึกไม่มีใครเห็นค่า;รับไม่ไหว อยากยอมแพ้;ล่าช้า หงุดหงิด;เหนื่อยล้า ระแวง;ปล่อยภาระลง;ไม่รู้จะไปทางไหน ลังเล;ใจร้อน วู่วาม;ไม่มั่นใจในตัวเอง ขี้หึง;หุนหันหรือชอบควบคุม',
+'ความรู้สึกถูกปิดกั้น;ไม่สมดุล สื่อสารผิดกัน;เรื่องนินทา รู้สึกถูกกันออก;เริ่มสนใจอีกครั้ง เห็นโอกาส;ฟื้นตัว เดินหน้าต่อ;ติดอยู่กับอดีต;เลือกได้ชัดหลังสับสน;กลัวที่จะเดินออกมา;ยังไม่สมหวัง ไม่พอใจสักที;ครอบครัวไม่ลงรอย ไม่เป็นอย่างที่หวัง;อารมณ์ยังไม่โต;อารมณ์แปรปรวน สัญญาลม ๆ;ละเลยความต้องการของตัวเอง;เก็บกดหรืออารมณ์ไม่มั่นคง',
+'สับสน คิดไม่ออก;ตัดสินใจไม่ได้ ความจริงเริ่มเผย;เยียวยาจากความเสียใจ;กระสับกระส่ายหรือหมดไฟ;คืนดีกัน;ยังก้าวต่อยาก;สารภาพความจริง คิดแผนใหม่;ปลดปล่อยตัวเอง;ความกังวลเบาลง เริ่มมีหวัง;ฟื้นช้า ๆ เรื่องร้ายที่สุดผ่านไปแล้ว;พูดมากกว่าทำ พูดไม่ทันคิด;รีบร้อนไม่ระวัง;ตัดสินอย่างเย็นชา;ใช้อำนาจในทางผิด',
+'พลาดโอกาส;งานล้นมือ จัดสมดุลไม่ได้;ทีมไม่เข้าขากัน;ยอมปล่อยหรือใช้เกินตัว;ฟื้นตัวหลังช่วงลำบาก;ให้แบบมีเงื่อนไข;ใจร้อน ผลตอบแทนน้อย;ทำงานลวก ๆ หรือจู้จี้เกินไป;ใช้เกินตัว พึ่งคนอื่นมาก;การเงินหรือครอบครัวไม่มั่นคง;ไม่มีสมาธิ ผัดวันประกันพรุ่ง;หยุดนิ่ง น่าเบื่อ;ลืมดูแลตัวเอง;โลภหรือจัดการเงินไม่ดี']};
+for(const k in RM)RM[k]=RM[k].join(';').split(';');
+const meaning=c=>{if(c.r&&c.i>=22)return (RM[lang]||RM.en)[c.i-22];const d=cards[c.i],m=M[lang]?.split(';')[c.i];if(!m)return c.r?d.down:d.up;return !c.r?m:c.i<22?R[lang].split(';')[c.i]:t('blocked or overdone: ')+m};
 const NAMES={th:['คนโง่','นักมายากล','นักบวชหญิง','จักรพรรดินี','จักรพรรดิ','พระสังฆราช','คู่รัก','รถศึก','พลัง','ฤๅษี','กงล้อแห่งโชคชะตา','ความยุติธรรม','คนแขวน','ความตาย','ความพอดี','ปีศาจ','หอคอย','ดวงดาว','ดวงจันทร์','ดวงอาทิตย์','การพิพากษา','โลก'],
 nl:['De Dwaas','De Magiër','De Hogepriesteres','De Keizerin','De Keizer','De Hiërofant','De Geliefden','De Zegewagen','Kracht','De Kluizenaar','Rad van Fortuin','Gerechtigheid','De Gehangene','De Dood','Gematigdheid','De Duivel','De Toren','De Ster','De Maan','De Zon','Het Oordeel','De Wereld']};
 const SUIT={th:['ไม้เท้า','ถ้วย','ดาบ','เหรียญ'],nl:['Staven','Bekers','Zwaarden','Pentakels']};
@@ -441,7 +458,7 @@ function applyLang(){
  document.querySelectorAll('[data-n]').forEach(b=>b.textContent=t(b.dataset.k));
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang==lang));
 }
-let saved,yesno=false,count=2,order=[],picked=[],mem=[],col=null,busy=false;
+let saved,yesno=false,count=3,order=[],picked=[],mem=[],col=null,busy=false;
 const rnd=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
 function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
 const labelsOf=r=>(r.yn?['Your answer']:r.ab?['This','That']:r.cards.length==3?['Past','Present','Future']:['Your card']).map(t);
@@ -463,7 +480,7 @@ function leaning(r){
  const n=r.cards.reduce((sum,c)=>{const v={'+':1,'0':0,'-':-1}[tone[c.i]];return sum+(c.r?(v>0?-1:0):v)},0);
  return t(n>0?'🌞 Leaning positive':n<0?'🌧️ Leaning negative':'⚖️ Mixed, could go either way');
 }
-const sensitive=q=>/health|sick|ill\b|illness|disease|cancer|pregnan|surgery|diagnos|die\b|death|invest|loan|gezondheid|ziek|zwanger|kanker|dood|lening|rechtbank|beleg|lawsuit|court|สุขภาพ|ป่วย|โรค|ตาย|ท้อง|คดี|ลงทุน/i.test(q);
+const sensitive=q=>/health|\bsick|\bill\b|illness|disease|cancer|pregnan|surgery|diagnos|\bdying\b|\bto die\b|\bi die\b|death|invest|loan|gezondheid|ziek|zwanger|kanker|dood|lening|rechtbank|beleg|lawsuit|court|สุขภาพ|ป่วย|โรค|ตาย|ท้อง|คดี|ลงทุน/i.test(q);
 const tidy=x=>{x=x.replace(/^\s*(?:[^\n]*(?:🌞|🌧|⚖)|(?:The cards lean|De kaarten (?:neigen|wijzen|zeggen)|Trend van de kaarten|แนวโน้มไพ่|ไพ่(?:โน้ม|เอน))[^\n]*:)[^\n]*\n+/,'');return /[\u0E00-\u0E7F]/.test(x)?x.replace(/^Conclusion\s*:/gm,'สรุป:').replace(/^(?:Tips?|เคล็ดลับ|ลองทำ)\s*:/gm,'คำแนะนำ:'):x};
 function rich(p,text){
  text=tidy(text);
@@ -477,13 +494,15 @@ function rich(p,text){
 const downloading=(async()=>{try{return await window.claude.use('downloads')}catch(e){return {save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}}}})();
 async function resultImage(r){
  const W=1080,cv=document.createElement('canvas'),g=cv.getContext('2d'),F='px "Playfair Display","Noto Sans Thai",sans-serif';
- await document.fonts.ready;
- const imgs=await Promise.all(r.cards.map(async c=>{const im=new Image();im.src=HIRES[c.i][2];await im.decode();return im}));
- const seg=new Intl.Segmenter(undefined,{granularity:'word'});
+ await Promise.race([document.fonts.ready,new Promise(ok=>setTimeout(ok,2000))]);
+ // onload with a time limit: Safari's image.decode() can fail or never finish
+ const load=src=>new Promise((ok,no)=>{const im=new Image(),timer=setTimeout(()=>no(new Error('image timeout')),8000);im.onload=()=>{clearTimeout(timer);ok(im)};im.onerror=()=>{clearTimeout(timer);no(new Error('image error'))};im.src=src});
+ const imgs=await Promise.all(r.cards.map(async c=>{return load(HIRES[c.i][2])}));
+ const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:'word'}):{segment:x=>String(x).split(/(\s+)/).map(segment=>({segment}))};
  const wrap=(text,font,max)=>{g.font=font;return String(text).split('\n').flatMap(par=>{const out=[''];for(const {segment} of seg.segment(par)){const t=out[out.length-1]+segment;if(out[out.length-1]&&g.measureText(t).width>max)out.push(segment.trimStart());else out[out.length-1]=t}return out})};
  const labels=labelsOf(r),n=r.cards.length,gap=24,cw=n==3?240:n==2?330:380,ch=Math.round(cw*527/300),L=150,TW=W-2*L,ink='#3a1f12',brown='#6b442b';
  // the app's own frame art, read from the page so both builds share it
- const art=await Promise.all([...getComputedStyle(document.querySelector('main')).backgroundImage.matchAll(/url\("?([^")]+)"?\)/g)].map(async m=>{const im=new Image();im.src=m[1];try{await im.decode();return im}catch(e){return null}}));
+ const art=await Promise.all([...getComputedStyle(document.querySelector('main')).backgroundImage.matchAll(/url\("?([^")]+)"?\)/g)].map(async m=>{return load(m[1]).catch(()=>null)}));
  const [head,foot,side,paper]=art;
  const items=[];let y=455;
  const text=(t,size,bold,centre)=>{const font=(bold?'700 ':'400 ')+size+F;
@@ -523,42 +542,137 @@ async function resultImage(r){
   x+=cw+gap;
  });
  g.textAlign='center';g.fillStyle='#4a2c1a';g.font='22px system-ui,sans-serif';g.fillText('© 2026 Paeng. All rights reserved.',W/2,H-138);
- return new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('no image')),'image/png'));
+ const bin=atob(cv.toDataURL('image/jpeg',.9).split(',')[1]);
+ return new Blob([Uint8Array.from(bin,ch=>ch.charCodeAt(0))],{type:'image/jpeg'});
+}
+async function showPicture(name,data,d){
+ const w=(th,nl,en)=>({th,nl,en})[lang]||en;
+ const url=await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(data)});
+ const o=el('div'),img=new Image(),bar=el('div'),save=el('button',w('เซฟรูป','Foto bewaren','Save photo'),'go'),close=el('button',w('ปิด','Sluiten','Close'),'go');
+ o.id='pic';o.style.cssText='position:fixed;inset:0;z-index:999;background:rgba(30,16,8,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px';
+ img.src=url;img.alt='My Tarot';img.style.cssText='max-width:100%;max-height:72vh;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;pointer-events:auto';
+ bar.style.cssText='display:flex;gap:12px;justify-content:center';bar.append(save,close);
+ const tip=el('p',w('หรือกดค้างที่รูป แล้วเลือกบันทึกรูป','Of houd de foto ingedrukt en kies bewaren.','Or press and hold the photo, then choose save.'));
+ tip.style.cssText='color:#f3e3c2;text-align:center;margin:0';
+ save.onclick=async()=>{
+  const file=new File([data],name,{type:'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){if(e.name!='AbortError')tip.textContent=w('แชร์ไม่ได้ ลองกดค้างที่รูป','Delen lukt niet; houd de foto ingedrukt.','Sharing failed; press and hold the photo.')+' ('+e.name+')'}}
+  else d.save({filename:name,data});
+ };
+ close.onclick=()=>o.remove();
+ o.append(img,bar,tip);document.body.append(o);
 }
 function downloadButton(r,box){
  const wrap=el('div','','row save'),b=el('button',t('Download my results'),'go'),msg=el('p','');msg.setAttribute('role','status');
  wrap.hidden=true;wrap.append(b,msg);box.append(wrap);
  downloading.then(d=>{if(!d)return;wrap.hidden=false;
   b.onclick=async()=>{b.disabled=true;msg.textContent=t('Preparing your picture…');
-   try{await d.save({filename:'my-tarot-'+r.t+'.png',data:await resultImage(r)});msg.textContent=''}
-   catch(e){msg.textContent=t('The picture wasn’t saved. Tap the button to try again.')}
+   try{const name='my-tarot-'+r.t+'.jpg',data=await resultImage(r);if(window.claude)await d.save({filename:name,data});else await showPicture(name,data,d);msg.textContent=''}
+   catch(e){msg.textContent=t('The picture wasn’t saved. Tap the button to try again.')+' ('+e.name+': '+e.message+')';msg.scrollIntoView({block:'center'})}
    b.disabled=false};
  });
 }
+const TOPICS=[
+ [/dutch|language|speaking|b1|a2|inburger|knm|nederlands|\btaal|ภาษา|ดัตช์/,
+  ['เรื่องภาษา: สิ่งที่ฝึกมาเริ่มเห็นผล กล้าพูดออกไปได้เลย','เรื่องภาษา: ยังมีจุดที่ติดอยู่ ฝึกตรงที่อ่อนที่สุดก่อน','เรื่องภาษา: ไปต่อได้ แต่ต้องฝึกสม่ำเสมอกว่านี้'],
+  ['Met de taal begint je oefening vruchten af te werpen, dus durf te praten.','Met de taal zit je nog ergens vast; oefen eerst je zwakste punt.','Met de taal ga je vooruit, als je regelmatig blijft oefenen.'],
+  ['With the language, your practice is starting to pay off, so speak up.','With the language, something still trips you up; train your weakest part first.','With the language, you can move forward if you practise more regularly.']],
+ [/exam|test\b|study|studies|school|course|class\b|สอบ|เรียน|คอร์ส|examen|tentamen|studie|studeren|opleiding|cursus/,
+  ['เรื่องเรียนหรือสอบ: ความพยายามของคุณมีแววได้ผลดี','เรื่องเรียนหรือสอบ: ยังไม่พร้อมเต็มที่ ทบทวนจุดที่ไม่มั่นใจก่อน','เรื่องเรียนหรือสอบ: ผลยังเปลี่ยนได้ อยู่ที่การเตรียมตัวช่วงนี้'],
+  ['Voor je studie of examen ziet het ernaar uit dat je inzet loont.','Voor je studie of examen ben je nog niet helemaal klaar; herhaal eerst wat je lastig vindt.','Voor je studie of examen ligt het nog open; hoe je je nu voorbereidt telt.'],
+  ['For your study or exam, your effort looks likely to pay off.','For your study or exam, you’re not quite ready; go over the shaky parts first.','For your study or exam, the result is still open and depends on how you prepare now.']],
+ [/interview|apply|application|hire|hired|new job|find a job|สมัครงาน|สัมภาษณ์|หางาน|งานใหม่|sollicit|nieuwe baan|vacature|aangenomen/,
+  ['เรื่องสมัครงาน: มีสัญญาณดี ส่งใบสมัครและเตรียมสัมภาษณ์ได้เลย','เรื่องสมัครงาน: ที่นี่อาจยังไม่ใช่ ปรับเรซูเม่แล้วลองที่อื่นด้วย','เรื่องสมัครงาน: มีโอกาส แต่ยังไม่แน่ อย่าหวังไว้ที่เดียว'],
+  ['Bij je sollicitatie zijn de tekenen goed; verstuur en bereid het gesprek voor.','Bij je sollicitatie is dit misschien nog niet de juiste; pas je cv aan en kijk ook verder.','Bij je sollicitatie is er een kans, maar reken niet op één plek.'],
+  ['For your job hunt, the signs are good; send it and prepare for the interview.','For your job hunt, this one may not be it yet; sharpen your CV and look wider too.','For your job hunt, there’s a chance, but don’t count on just one place.']],
+ [/love|relationship|partner|crush|boyfriend|girlfriend|dating|marry|marriage|wedding|\bex\b|feel(s|ing)? about me|like me|รัก|แฟน|คนคุย|แต่งงาน|ความสัมพันธ์|ชอบ(เรา|ฉัน|ผม)|คิดถึง|liefde|relatie|verliefd|vriendje|vriendin\b|trouwen|bruiloft/,
+  ['เรื่องความรัก: บรรยากาศอบอุ่น เปิดใจคุยกันได้เลย','เรื่องความรัก: มีบางอย่างค้างอยู่ คุยกันตรง ๆ แบบใจเย็นก่อน','เรื่องความรัก: ใจยังไม่ชัดทั้งสองทาง ให้เวลาและดูการกระทำ'],
+  ['In de liefde voelt het warm, dus stel je gerust open.','In de liefde blijft er iets liggen; praat er eerst rustig en eerlijk over.','In de liefde is het nog niet duidelijk; geef het tijd en let op daden.'],
+  ['In love, the mood is warm, so feel free to open up.','In love, something is left unsaid; talk about it calmly first.','In love, it isn’t clear yet; give it time and watch what they do.']],
+ [/friend|family|mum|mom\b|dad\b|mother|father|sister|brother|เพื่อน|ครอบครัว|แม่|พ่อ|พี่|น้อง|vrienden|familie|moeder|vader|\bzus|broer/,
+  ['เรื่องคนใกล้ตัว: ความเข้าใจกันกำลังดีขึ้น ทักไปก่อนได้','เรื่องคนใกล้ตัว: อาจมีความเข้าใจผิด ฟังให้จบก่อนตอบ','เรื่องคนใกล้ตัว: ขึ้นอยู่กับว่าใครจะเปิดใจก่อน'],
+  ['Met je naasten groeit het begrip; neem gerust de eerste stap.','Met je naasten speelt mogelijk een misverstand; luister eerst helemaal.','Met je naasten hangt het ervan af wie zich het eerst openstelt.'],
+  ['With your people, understanding is growing, so reach out first.','With your people, there may be a mix-up; hear them out before answering.','With your people, it depends on who opens up first.']],
+ [/work|job|career|boss|colleague|promotion|salary|งาน|หัวหน้า|เงินเดือน|เลื่อนตำแหน่ง|werk|baan|\bbaas|collega|promotie|salaris/,
+  ['เรื่องงาน: กำลังไปได้สวย ผลงานของคุณมีคนเห็น','เรื่องงาน: มีแรงกดดัน จัดลำดับก่อนแล้วขอความช่วยเหลือได้','เรื่องงาน: ยังทรง ๆ ลองคุยให้ชัดว่าคาดหวังอะไร'],
+  ['Op je werk loopt het goed en wordt je inzet gezien.','Op je werk is er druk; stel prioriteiten en vraag hulp.','Op je werk blijft het even gelijk; vraag duidelijk wat er verwacht wordt.'],
+  ['At work, things are going well and your effort is being noticed.','At work, there’s pressure; set priorities and ask for help.','At work, it’s holding steady; ask clearly what’s expected.']],
+ [/\bmove\b|moving|house|home|apartment|flat\b|room\b|ย้าย|บ้าน|คอนโด|หอพัก|verhuiz|huis|woning|appartement/,
+  ['เรื่องบ้านหรือการย้าย: จังหวะเปิด หาข้อมูลและลงมือได้','เรื่องบ้านหรือการย้าย: ยังมีอุปสรรค เช็กรายละเอียดให้ครบก่อน','เรื่องบ้านหรือการย้าย: ได้อยู่ แต่อย่าเพิ่งรีบตัดสินใจ'],
+  ['Voor wonen of verhuizen staat de deur open; ga op zoek.','Voor wonen of verhuizen zijn er hobbels; controleer eerst alle details.','Voor wonen of verhuizen kan het, maar beslis niet te snel.'],
+  ['For your home or move, the door is open, so start looking.','For your home or move, there are bumps; check every detail first.','For your home or move, it’s possible, but don’t rush the decision.']],
+ [/travel|trip|vacation|holiday|flight|abroad|เที่ยว|เดินทาง|ทริป|ต่างประเทศ|reis|reizen|vakantie|vlucht|buitenland/,
+  ['เรื่องเที่ยวหรือเดินทาง: ดูสนุกและราบรื่น จองได้อย่างสบายใจ','เรื่องเที่ยวหรือเดินทาง: อาจมีสะดุด เผื่อเวลาและงบไว้','เรื่องเที่ยวหรือเดินทาง: ไปได้ แต่เตรียมแผนสำรองไว้'],
+  ['Je reis ziet er leuk en soepel uit.','Bij je reis kan iets tegenzitten; houd extra tijd en geld achter de hand.','Je reis kan doorgaan; zorg wel voor een plan B.'],
+  ['Your trip looks fun and smooth.','Your trip may hit a snag; leave spare time and budget.','Your trip can happen; keep a backup plan.']],
+ [/money|buy|price|sell|saving|เงิน|ซื้อ|ขาย|รายได้|geld|kopen|koop|verkopen|sparen|inkomen/,
+  ['เรื่องเงินหรือการซื้อขาย: ดูมั่นคงขึ้น แต่ยังควรเช็กงบ','เรื่องเงินหรือการซื้อขาย: ระวังรายจ่าย ยังไม่ควรรีบ','เรื่องเงินหรือการซื้อขาย: กลาง ๆ เทียบหลายทางก่อน'],
+  ['Qua geld ziet het stabieler uit, maar kijk wel naar je budget.','Qua geld is voorzichtigheid nodig; haast je niet.','Qua geld is het wisselend; vergelijk eerst.'],
+  ['Money-wise, things look steadier, but still check your budget.','Money-wise, be careful and don’t rush.','Money-wise, it’s so-so; compare your options first.']],
+ [/\bapp\b|game|project|business|shop|content|follow|popular|success|แอป|เกม|โปรเจก|ธุรกิจ|ร้าน|คอนเทนต์|คนติดตาม|นิยม|สำเร็จ|spel|bedrijf|winkel|volgers|populair|succes/,
+  ['เรื่องโปรเจกต์ของคุณ: มีแววไปได้ดี ปล่อยให้คนลองใช้ได้เลย','เรื่องโปรเจกต์ของคุณ: ยังต้องปรับ ลองถามความเห็นคนใช้จริง','เรื่องโปรเจกต์ของคุณ: มีศักยภาพ แต่ต้องโปรโมตและปรับต่อ'],
+  ['Je project heeft de wind mee; laat mensen het proberen.','Je project heeft nog werk nodig; vraag echte gebruikers om feedback.','Je project heeft potentie, maar vraagt nog promotie en bijschaven.'],
+  ['Your project has momentum, so let people try it.','Your project still needs work; ask real users what they think.','Your project has potential, but needs more promoting and polishing.']]];
+const SUBJECT=[['ภาษา','de taal','the language'],['การเรียน','je studie','your studies'],['การสมัครงาน','je sollicitatie','your job hunt'],['ความรัก','de liefde','love'],['คนใกล้ตัว','je naasten','your people'],['งาน','je werk','work'],['บ้านหรือการย้าย','wonen','your home'],['การเดินทาง','je reis','your trip'],['การเงิน','geld','money'],['โปรเจกต์','je project','your project']];
+// answers the question in the person's own words
+function answer(r,i,k){
+ const q=String(t(view(r).q)).split('\n')[0].trim().replace(/[?？!.\s]+$/,'');
+ if(!q||r.q.startsWith('A general reading')||sensitive(r.q))return '';
+ const you=x=>x.replace(/\bmyself\b/gi,'yourself').replace(/\bmy\b/gi,'your').replace(/\bme\b/gi,'you').replace(/\bI\b/g,'you').replace(/\bmijn\b/gi,'je').replace(/\bmij\b/gi,'jou');
+ let m;
+ if(i==2){
+  if(/ or /i.test(q))return '';
+  if(m=q.match(/^will i (.+)/i))return ['Yes, it looks like you will '+you(m[1])+'.','Probably not yet: you may not '+you(m[1])+' this time.','You could '+you(m[1])+', but it isn’t settled yet.'][k];
+  if(m=q.match(/^should i (.+)/i))return ['Yes, go ahead and '+you(m[1])+'.','I’d wait before you '+you(m[1])+'.','Take a small first step before you '+you(m[1])+'.'][k];
+  if(m=q.match(/^can i (.+)/i))return ['Yes, you can '+you(m[1])+'.','It’s hard to '+you(m[1])+' right now.','You can '+you(m[1])+' if you put in extra effort.'][k];
+ }
+ if(i==1){
+  if(/ of /i.test(q))return '';
+  if(m=q.match(/^(?:ga|zal|word) ik (.+)/i))return ['Ja, het ziet ernaar uit dat het lukt: '+you(m[1])+'.','Waarschijnlijk nog niet: '+you(m[1])+'.','Het kan nog beide kanten op: '+you(m[1])+'.'][k];
+  if(m=q.match(/^(?:moet|zou) ik (.+)/i))return ['Ja, ik zou het doen: '+you(m[1])+'.','Wacht nog even met '+you(m[1])+'.','Zet eerst een kleine stap richting '+you(m[1])+'.'][k];
+  if(m=q.match(/^kan ik (.+)/i))return ['Ja, dat kan: '+you(m[1])+'.','Dat is nu lastig: '+you(m[1])+'.','Dat kan als je extra moeite doet: '+you(m[1])+'.'][k];
+ }
+ if(i==0){
+  if(/หรือ(?!เปล่า|ไม่|ยัง)/.test(q))return '';
+  const yesNo=/(ดีไหม|ดีมั้ย|ได้ไหม|ได้มั้ย|ไหม|มั้ย|หรือเปล่า|รึเปล่า|หรือไม่|หรือยัง)(คะ|ครับ)?$/;
+  if(yesNo.test(q)){
+   const core=q.replace(yesNo,'').replace(/^(แล้ว)?(เรา|ฉัน|ผม|หนู)\s*/,'').trim(),should=/^ควร|ดีไหม|ดีมั้ย/.test(q.replace(/^(เรา|ฉัน|ผม|หนู)\s*/,''));
+   const c=core.replace(/^(ควร|จะ)\s*/,'');
+   return (should?['ควร'+c+'ได้เลย','ยังไม่ควร'+c+'ตอนนี้','เรื่อง “'+c+'” ลองก้าวเล็ก ๆ ก่อน']:['เรื่อง “'+c+'” คำตอบโน้มไปทาง “ใช่” มีโอกาสสูง','เรื่อง “'+c+'” ตอนนี้ยังไม่ใช่ ต้องรออีกหน่อย','เรื่อง “'+c+'” ยังครึ่ง ๆ อยู่ที่คุณจะลงแรงแค่ไหน'])[k];
+  }
+ }
+ return [['สำหรับ “'+q+'” แนวโน้มออกมาดี','สำหรับ “'+q+'” อาจยังติดขัดอยู่','สำหรับ “'+q+'” ยังออกได้หลายทาง'],['Bij “'+q+'” ziet het er goed uit.','Bij “'+q+'” loopt het nu nog stroef.','Bij “'+q+'” ligt het nog open.'],['On “'+q+'”: things look promising.','On “'+q+'”: expect some friction for now.','On “'+q+'”: it’s still open.']][i][k];
+}
 function quick(r){
  const i={th:0,nl:1,en:2}[lang]??2,q=String(t(view(r).q)).split('\n')[0],low=String(r.q).split('\n')[0].toLowerCase();
- const L=[['คำถาม','ตอนนี้','สรุป','คำแนะนำ'],['Je vraag','Nu','Conclusie','Tip'],['Your question','Right now','Conclusion','Tip']][i];
+ const L=[['คำถาม','ตอนนี้','สรุป'],['Je vraag','Nu','Conclusie'],['Your question','Right now','Conclusion']][i];
  const lines=[L[0]+': '+q,...r.cards.map((c,k)=>labelsOf(r)[k]+': '+cardName(c.i)+(c.r?t(' (reversed)'):'')+' = '+meaning(c))];
  if(sensitive(r.q))return lines.join('\n');
- const topic=/exam|test|study|school|course|สอบ|เรียน|examen|studie|studeren|opleiding/.test(low)?0:/work|job|career|interview|งาน|werk|baan|sollicit/.test(low)?1:/love|relationship|partner|crush|รัก|แฟน|liefde|relatie/.test(low)?2:/travel|trip|vacation|holiday|เที่ยว|เดินทาง|reis|vakantie/.test(low)?3:4;
- const about=[['เรื่องเรียนหรือสอบ','je studie of examen','your study or exam'],['เรื่องงาน','je werk','your work'],['เรื่องความรัก','je liefdesleven','your love life'],['เรื่องเที่ยว','je reis','your trip'],['เรื่องที่ถาม','jouw vraag','what you asked']][topic][i];
- const tip=[['แบ่งฝึกทีละนิดทุกวัน','Oefen elke dag een klein stukje.','Practise a little every day.'],['เลือกหนึ่งก้าวเล็ก ๆ แล้วลงมือในสัปดาห์นี้','Zet deze week één kleine stap, zoals een bericht sturen.','Take one small step this week, like sending a message.'],['คุยกันตรง ๆ แบบใจเย็น','Zeg rustig en eerlijk wat je voelt.','Say how you feel, calmly and honestly.'],['ลองตั้งงบและเลือกช่วงเวลาไว้','Kies alvast een budget en een periode.','Pick a rough budget and dates.'],['เขียนสิ่งที่ทำได้เองหนึ่งอย่าง แล้วเริ่มเลย','Schrijf één ding op dat je zelf kunt doen, en begin.','Write down one thing you can do yourself, and start.']][topic][i];
- let end;
- if(r.yn||r.ab)end=leaning(r).replace(/^\S+\s/,'')+' ('+about+')';
- else{const n=r.cards.reduce((s,c)=>s+score(c),0),k=n>0?0:n<0?1:2;
-  end=[['ดูดีเลยนะ','อาจต้องใช้แรงหน่อย','ยังออกได้ทั้งสองทาง'],['ziet er goed uit voor','het kan even lastig worden met','het kan nog beide kanten op met'],['looks good for','may take some effort for','could still go either way for']][i][k];
-  end=i==0?about+end:end+' '+about;
-  const type=/^how (can|do|should)|^what (can|should) i|^hoe (kan|moet)|^wat (kan|moet)|ทำยังไง|ยังไงดี|อย่างไรดี/.test(low)?0:/\bshould\b|^(moet|zal|zou) ik|ควร|ดีไหม|ดีมั้ย/.test(low)?1:/^(will|can|am) i\b|^(ga|word|kan) ik|(จะ|ได้).*(ไหม|มั้ย|หรือเปล่า)/.test(low)?2:3;
-  if(type<3){
-   const c=r.cards[r.cards.length-1],why=cardName(c.i)+(c.r?t(' (reversed)'):'')+' ('+meaning(c)+')';
-   const say=[
-    [['ลุยต่อแบบที่ทำอยู่ได้เลย','ค่อย ๆ แก้ทีละจุด อย่าเพิ่งรีบ','ลองก้าวเล็ก ๆ ก่อน แล้วดูผล'],['Ga door op de weg die je al inslaat.','Pak eerst één ding aan en haast je niet.','Probeer eerst een kleine stap en kijk wat er gebeurt.'],['Keep going the way you’ve started.','Fix one thing at a time and don’t rush.','Try a small step first and see how it goes.']],
-    [['ความเห็นเรานะ ทำเลย!','ความเห็นเรานะ รอก่อนดีกว่า','ความเห็นเรานะ ลองแบบเล็ก ๆ ก่อน ยังไม่ต้องทุ่มสุดตัว'],['Als je het mij vraagt: doen!','Als je het mij vraagt: wacht nog even.','Als je het mij vraagt: test het eerst klein.'],['My take: go for it!','My take: hold off for now.','My take: test it small before you commit.']],
-    [['ความเห็นเรานะ มีโอกาสสูงเลย','ความเห็นเรานะ ยังไม่ง่าย ต้องเตรียมตัวเพิ่ม','ความเห็นเรานะ ครึ่ง ๆ อยู่ที่คุณจะลงแรงแค่ไหน'],['Ik denk dat de kans groot is.','Ik denk dat het nu nog lastig is, dus bereid je extra voor.','Ik denk fifty-fifty: jouw inzet maakt het verschil.'],['I think your chances look good.','I think it’s a tough one right now, so prepare more.','I think it’s fifty-fifty, and your effort can tip it.']]
-   ][type][i][n>0?0:n<0?1:2];
-   end=say+' '+['เพราะไพ่ ','Dat komt door ','That’s because of '][i]+why+'.';
-  }}
- lines.push(L[2]+': '+end);
+ // each topic: key words, then [good, hard, mixed] in Thai, Dutch, English
+
+ const n=r.ab?Math.max(...r.cards.map(score)):r.cards.reduce((s,c)=>s+score(c),0),k=n>0?0:n<0?1:2;
+ const hay=[low,...(r.ab||[])].join(' ').toLowerCase();
+ let found=TOPICS.filter(x=>x[0].test(low));if(!found.length)found=TOPICS.filter(x=>x[0].test(hay));
+ const main=found.length?found[0][i+1][k]:[
+  ['เรื่องที่ถาม: ภาพรวมดูดี เดินหน้าได้','เรื่องที่ถาม: ยังมีอะไรต้องแก้ก่อน ค่อย ๆ ไป','เรื่องที่ถาม: ยังออกได้ทั้งสองทาง สิ่งที่คุณเลือกทำมีผลมาก'],
+  ['Voor jouw vraag ziet het totaalbeeld goed uit.','Voor jouw vraag moet er eerst iets opgelost worden; neem de tijd.','Voor jouw vraag kan het beide kanten op; jouw keuze telt zwaar.'],
+  ['On your question, the overall picture looks good.','On your question, something needs sorting first, so take it slowly.','On your question, it could go either way, and your choice matters a lot.']][i][k];
+ const year=low.match(/(20\d\d|25\d\d)/);
+ const WHEN=[[/today|tonight|วันนี้|คืนนี้|vandaag|vanavond/,['สำหรับวันนี้','Voor vandaag','For today']],[/tomorrow|พรุ่งนี้|morgen/,['สำหรับพรุ่งนี้','Voor morgen','For tomorrow']],[/this week|next week|สัปดาห์|อาทิตย์นี้|อาทิตย์หน้า|deze week|volgende week/,['ในช่วงสัปดาห์นี้','Voor deze periode van een week','For the week ahead']],[/month|เดือน|maand/,['ในช่วงเดือนนี้','Voor de komende maand','For the month ahead']],[/next year|this year|ปีหน้า|ปีนี้|volgend jaar|dit jaar/,['ในช่วงปีที่ถาม','Voor dat jaar','For the year you asked about']]];
+ const w=year?['สำหรับปี '+year[0],'Voor '+year[0],'For '+year[0]][i]:(WHEN.find(x=>x[0].test(low))||[,[]])[1][i];
+ let head='';
+ if(r.yn||r.ab)head=leaning(r).replace(/^\S+\s/,'')+(i?'.':'');
+ const type=r.yn||r.ab?-1:/when\b|เมื่อไหร่|เมื่อไร|ตอนไหน|wanneer/.test(low)?0:/^how (can|do|should)|^what (can|should) i|^hoe (kan|moet)|^wat (kan|moet)|ทำยังไง|ยังไงดี|อย่างไรดี/.test(low)?1:/\bshould\b|^(moet|zal|zou) ik|ควร|ดีไหม|ดีมั้ย/.test(low)?2:/^(will|can|am|is|does|do)\b|^(ga|word|kan|is) |(ไหม|มั้ย|หรือเปล่า|รึเปล่า)/.test(low)?3:4;
+ const say=type>=0&&type<4?[
+  [['เรื่องจังหวะเวลา น่าจะมาเร็วกว่าที่คิด','เรื่องจังหวะเวลา ยังไม่ใช่เร็ว ๆ นี้ เตรียมตัวไว้ก่อน','เรื่องจังหวะเวลา อยู่ที่ก้าวต่อไปของคุณ'],['Qua timing kan het sneller gaan dan je denkt.','Qua timing duurt het nog even; gebruik die tijd om je voor te bereiden.','Qua timing hangt het van jouw volgende stap af.'],['As for timing, it may come sooner than you think.','As for timing, not very soon; use the wait to prepare.','As for timing, it depends on your next step.']],
+  [['ลุยต่อแบบที่ทำอยู่ได้เลย','แก้ทีละจุด อย่าเพิ่งรีบ','ลองก้าวเล็ก ๆ ก่อน แล้วดูผล'],['Ga door op de weg die je al inslaat.','Pak eerst één ding aan en haast je niet.','Probeer eerst een kleine stap en kijk wat er gebeurt.'],['Keep going the way you’ve started.','Fix one thing at a time and don’t rush.','Try a small step first and see how it goes.']],
+  [['ความเห็นเรานะ ทำเลย!','ความเห็นเรานะ รอก่อนดีกว่า','ความเห็นเรานะ ลองแบบเล็ก ๆ ก่อน ยังไม่ต้องทุ่มสุดตัว'],['Als je het mij vraagt: doen!','Als je het mij vraagt: wacht nog even.','Als je het mij vraagt: test het eerst klein.'],['My take: go for it!','My take: hold off for now.','My take: test it small before you commit.']],
+  [['คำตอบโน้มไปทาง “ใช่”','คำตอบตอนนี้โน้มไปทาง “ยังก่อน”','คำตอบยังครึ่ง ๆ อยู่ที่คุณจะลงแรงแค่ไหน'],['Het antwoord neigt naar ja.','Het antwoord neigt nu naar nog niet.','Het is fifty-fifty; jouw inzet maakt het verschil.'],['The answer leans yes.','The answer leans “not yet” for now.','It’s fifty-fifty, and your effort can tip it.']]
+ ][type][i][k]:'';
+ const c=r.ab?r.cards[r.cards.map(score).indexOf(n)]:r.cards[r.cards.length-1];
+ const why=['ไพ่ที่ชี้ทางคือ '+cardName(c.i)+(c.r?t(' (reversed)'):'')+' ('+meaning(c)+')','De doorslaggevende kaart is '+cardName(c.i)+(c.r?t(' (reversed)'):'')+' ('+meaning(c)+').','The card pointing the way is '+cardName(c.i)+(c.r?t(' (reversed)'):'')+' ('+meaning(c)+').'][i];
+ const direct=r.yn||r.ab?'':answer(r,i,k);
+ lines.push(L[2]+': '+[head,w?w+(i?':':''):'',direct,main,direct?'':say,why].filter(Boolean).join(' '));
  return lines.join('\n');
 }
 async function storeReading(r){
@@ -607,11 +721,83 @@ function support(r,box){
  };
  a.append(input,b);box.append(a);
 }
+// General card meanings by theme (GitHub version). Order: love, work, money, study, health, luck.
+const THEMES=[['ความรัก','Liefde','Love'],['การงาน','Werk','Work'],['การเงิน','Geld','Money'],['การเรียน','Studie','Study'],['สุขภาพกายใจ','Gezondheid','Health'],['โชคลาภ','Geluk','Luck']];
+const EN={
+N:['A fresh start or a new spark is possible.','A good moment to begin something new.','A new way to earn or manage money may appear.','A great time to start a topic or course.','Good energy for a new, healthy habit.','New doors are opening, so say yes to chances.'],
+G:['Care and attention help the bond grow.','Your effort is starting to bear fruit.','Things can grow if you look after them well.','You’re making real progress, step by step.','Nourish yourself with good food and rest.','Luck builds up through generosity.'],
+S:['Warm, happy moments and feeling valued.','Recognition and success are within reach.','A comfortable, positive period.','Good results for what you’ve put in.','Bright mood and good energy.','Luck is on your side right now.'],
+L:['Closeness, honest feelings and connection.','Teamwork and kind colleagues help you.','Sharing or cooperating works in your favour.','Studying together makes it easier.','Time with people you love lifts you.','Good things come through people.'],
+B:['Talk it through and find a fair middle.','Set priorities and decide calmly.','Balance what comes in and goes out.','Plan your time and pick one focus.','Balance activity with rest.','Your own choices shape your luck.'],
+W:['Give it time and don’t force an answer.','Pause, observe and prepare.','Hold off on big spending for now.','Review what you know before moving on.','Your body and mind are asking for rest.','Luck is quiet now, so be patient.'],
+M:['Things move quickly, so say what you feel.','Act now and follow through.','Money moves fast, so keep an eye on it.','Momentum is good, so keep the streak going.','Get moving, but don’t overdo it.','Chances come fast, so be ready.'],
+C:['Tension is possible, so listen before reacting.','Competition or disagreement; stay focused.','Watch for disputes about costs.','Don’t compare yourself; go at your pace.','Stress builds up, so let it out gently.','You may need to work for your luck.'],
+H:['Feelings may hurt; be gentle with yourself.','A tough patch; ask for support.','Be careful and keep a small buffer.','It feels hard, so break it into small parts.','Worry can drain you; talk to someone you trust.','Not the luckiest moment, but it passes.'],
+E:['An old chapter closes, making room for better.','A role or habit is ending; prepare the next.','Cut costs you no longer need.','Finish one level and move to the next.','Let go of what tires you.','Luck returns after you let go.'],
+K:['Love grows through patience and understanding.','Your skills and discipline stand out.','Careful, practical choices pay off.','Excellent for learning and practising.','A steady routine does you good.','Luck comes from being prepared.'],
+T:['Check for mixed signals before trusting.','Read the details and avoid shortcuts.','Watch for hidden costs or temptation.','Beware of distractions and cramming.','Notice habits that wear you out.','Don’t rely on luck alone.']};
+const NL={
+N:['Een frisse start of nieuwe vonk is mogelijk.','Een goed moment om iets nieuws te beginnen.','Er kan een nieuwe manier komen om geld te verdienen of te beheren.','Ideaal om aan een vak of cursus te beginnen.','Goede energie voor een nieuwe gezonde gewoonte.','Er gaan deuren open, dus grijp je kans.'],
+G:['Aandacht laat de band groeien.','Je inzet begint vruchten af te werpen.','Het kan groeien als je er goed voor zorgt.','Je boekt stap voor stap echte vooruitgang.','Zorg goed voor jezelf met eten en rust.','Geluk groeit door vrijgevig te zijn.'],
+S:['Warme, blije momenten en je gewaardeerd voelen.','Erkenning en succes zijn dichtbij.','Een comfortabele, positieve periode.','Goede resultaten voor je inzet.','Een lichte stemming en veel energie.','Het geluk staat nu aan jouw kant.'],
+L:['Nabijheid, eerlijke gevoelens en verbinding.','Samenwerken en aardige collega’s helpen je.','Delen of samenwerken valt gunstig uit.','Samen studeren maakt het makkelijker.','Tijd met dierbaren doet je goed.','Het goede komt via mensen.'],
+B:['Praat het uit en zoek een eerlijk midden.','Stel prioriteiten en beslis rustig.','Houd inkomsten en uitgaven in balans.','Plan je tijd en kies één focus.','Wissel actie af met rust.','Jouw keuzes vormen je geluk.'],
+W:['Geef het tijd en dwing niets af.','Even pauze: kijk en bereid je voor.','Stel grote uitgaven nog even uit.','Herhaal eerst wat je al weet.','Lichaam en hoofd vragen om rust.','Het geluk is stil, dus heb geduld.'],
+M:['Het gaat snel, dus zeg wat je voelt.','Kom in actie en maak het af.','Geld gaat snel, dus houd het in de gaten.','Je zit in de flow, houd die vast.','Kom in beweging, maar overdrijf niet.','Kansen komen snel, wees klaar.'],
+C:['Spanning kan, dus luister voor je reageert.','Concurrentie of onenigheid; blijf gefocust.','Let op ruzie over kosten.','Vergelijk jezelf niet; ga in je eigen tempo.','Stress stapelt op, laat het rustig los.','Voor geluk moet je nu werken.'],
+H:['Het kan pijn doen; wees lief voor jezelf.','Een zware periode; vraag steun.','Wees voorzichtig en houd een buffertje.','Het voelt zwaar, hak het in kleine stukken.','Piekeren put uit; praat met iemand.','Niet het gelukkigste moment, maar het gaat voorbij.'],
+E:['Een oud hoofdstuk sluit en maakt ruimte.','Een rol of gewoonte eindigt; bereid de volgende voor.','Schrap kosten die je niet nodig hebt.','Rond één niveau af en ga verder.','Laat los wat je moe maakt.','Geluk komt terug als je loslaat.'],
+K:['Liefde groeit met geduld en begrip.','Je vaardigheid en discipline vallen op.','Zorgvuldige, praktische keuzes lonen.','Uitstekend om te leren en te oefenen.','Een vaste routine doet je goed.','Geluk komt door voorbereiding.'],
+T:['Let op dubbele signalen voor je vertrouwt.','Lees de details en neem geen sluiproute.','Pas op voor verborgen kosten of verleiding.','Pas op voor afleiding en stampen.','Let op gewoontes die je uitputten.','Reken niet alleen op geluk.']};
+const TH={
+N:['มีโอกาสเริ่มต้นใหม่หรือเจอประกายใหม่','จังหวะดีสำหรับเริ่มงานหรือไอเดียใหม่','อาจมีทางหาเงินหรือจัดการเงินแบบใหม่','เหมาะกับการเริ่มเรียนเรื่องใหม่','พลังดีสำหรับเริ่มนิสัยที่ดีต่อสุขภาพ','ประตูใหม่กำลังเปิด ลองคว้าโอกาสดู'],
+G:['ความใส่ใจทำให้ความสัมพันธ์เติบโต','สิ่งที่ลงแรงไว้เริ่มออกผล','เงินงอกเงยได้ถ้าดูแลให้ดี','ก้าวหน้าขึ้นจริงทีละขั้น','ดูแลตัวเองด้วยอาหารดีและพักผ่อน','โชคสะสมจากความมีน้ำใจ'],
+S:['มีช่วงเวลาอบอุ่นและรู้สึกมีคุณค่า','การยอมรับและความสำเร็จอยู่ไม่ไกล','ช่วงนี้คล่องตัวและสบายใจ','ผลลัพธ์ดีสมกับความตั้งใจ','อารมณ์สดใส พลังเต็ม','ช่วงนี้โชคเข้าข้างคุณ'],
+L:['ความใกล้ชิด ความรู้สึกจริงใจ และความผูกพัน','ทีมและเพื่อนร่วมงานช่วยหนุน','การแบ่งปันหรือร่วมมือกันให้ผลดี','เรียนด้วยกันจะง่ายขึ้น','ได้อยู่กับคนที่รักแล้วใจฟู','สิ่งดี ๆ มาผ่านผู้คน'],
+B:['คุยกันให้ชัดและหาจุดตรงกลาง','จัดลำดับความสำคัญแล้วตัดสินใจอย่างใจเย็น','ดูแลรายรับรายจ่ายให้สมดุล','วางแผนเวลาและโฟกัสทีละเรื่อง','แบ่งเวลาทำกิจกรรมกับพักให้พอดี','การเลือกของคุณกำหนดโชคเอง'],
+W:['ให้เวลา อย่าเร่งหาคำตอบ','หยุดดูสถานการณ์และเตรียมตัว','ชะลอการใช้จ่ายก้อนใหญ่ไว้ก่อน','ทบทวนของเดิมก่อนไปต่อ','ร่างกายและใจกำลังขอพัก','โชคยังนิ่ง ๆ ใจเย็นไว้'],
+M:['เรื่องเดินเร็ว รู้สึกอย่างไรบอกออกไป','ลงมือเลยและทำให้จบ','เงินหมุนเร็ว คอยจับตาไว้','จังหวะกำลังดี ทำต่อเนื่องไว้','ขยับร่างกาย แต่อย่าหักโหม','โอกาสมาไว เตรียมพร้อมไว้'],
+C:['อาจมีเรื่องกระทบกัน ฟังก่อนตอบ','มีการแข่งขันหรือเห็นต่าง ตั้งสมาธิไว้','ระวังเรื่องขัดกันเพราะค่าใช้จ่าย','ไม่ต้องเทียบกับใคร ไปตามจังหวะตัวเอง','ความเครียดสะสม ค่อย ๆ ระบายออก','โชคต้องลงแรงหน่อย'],
+H:['อาจเจ็บใจบ้าง ใจดีกับตัวเองหน่อย','ช่วงหนัก ขอความช่วยเหลือได้','ใช้เงินระวังและเก็บสำรองไว้','รู้สึกยาก ลองแบ่งเป็นส่วนเล็ก ๆ','ความกังวลกินพลัง ลองคุยกับคนที่ไว้ใจ','โชคยังไม่เด่น แต่เดี๋ยวก็ผ่านไป'],
+E:['บทเก่าปิดลง เปิดที่ให้สิ่งที่ดีกว่า','บทบาทหรือนิสัยเดิมกำลังจบ เตรียมก้าวต่อไป','ตัดรายจ่ายที่ไม่จำเป็นออก','จบขั้นนี้แล้วไปขั้นต่อไป','ปล่อยสิ่งที่ทำให้เหนื่อย','ปล่อยวางแล้วโชคจะกลับมา'],
+K:['ความรักโตด้วยความอดทนและเข้าใจ','ฝีมือและวินัยของคุณเด่นชัด','การใช้เงินอย่างรอบคอบให้ผลดี','เหมาะมากกับการเรียนและฝึกฝน','กิจวัตรที่สม่ำเสมอดีกับคุณ','โชคมาจากการเตรียมพร้อม'],
+T:['เช็กสัญญาณที่ไม่ชัดก่อนเชื่อใจ','อ่านรายละเอียดให้ครบ อย่าลัดขั้นตอน','ระวังค่าใช้จ่ายแฝงหรือสิ่งล่อใจ','ระวังสิ่งรบกวนและการอัดรวดเดียว','สังเกตนิสัยที่บั่นทอนตัวเอง','อย่าพึ่งดวงอย่างเดียว']};
+// energy of each card: 22 majors, then Wands, Cups, Swords, Pentacles
+const ENERGY='NKWGKKLMBWMBWEBTHSTSNS'+'NBGSCSCMBHNMSK'+'NLLWHWBESSLLLB'+'NBHWCETTHENMBK'+'NBKTHGWKSSKKGG';
+const REV={N:'W',G:'W',S:'W',L:'W',K:'W',M:'W',B:'T',W:'M',C:'B',H:'B',E:'W',T:'B'};
+function themed(r){
+ const i={th:0,nl:1,en:2}[lang]??2,T=[TH,NL,EN][i],labels=labelsOf(r),box=el('div');
+ r.cards.forEach((c,k)=>{
+  const e=c.r?REV[ENERGY[c.i]]:ENERGY[c.i],a=el('article'),p=el('p','','q');
+  a.append(el('h2',labels[k]+': '+cardName(c.i)+(c.r?t(' (reversed)'):'')));
+  rich(p,THEMES.map((n,j)=>n[i]+': '+T[e][j]).join('\n'));
+  a.append(el('p',meaning(c)),p);box.append(a)});
+ if(r.cards.length==3&&!r.ab){
+  const m=r.cards.map(c=>meaning(c).replace(/\s*[:：]\s*/,' – ')),v=r.cards.map(score),n=v[0]+v[1]+v[2],k=n>0?0:n<0?1:2,d=v[2]>v[0]?0:v[2]<v[0]?1:2;
+  const low=String(r.q).split('\n')[0].toLowerCase(),hits=TOPICS.map((x,j)=>x[0].test(low)?j:-1).filter((j,_,all)=>j>=0&&!(j==5&&all.includes(2))).slice(0,2);
+  const subj=hits.length?hits.map(j=>SUBJECT[j][i]).join([' และ',' en ',' and '][i]):['เรื่องนี้','dit','this'][i];
+  const general=r.q.startsWith('A general reading'),risky=sensitive(r.q),lines=[];
+  if(!general)lines.push(['คุณถามว่า','Je vraag','You asked'][i]+': “'+String(t(view(r).q)).split('\n')[0]+'”');
+  const direct=answer(r,i,k);
+  if(direct)lines.push(['คำตอบ','Antwoord','Answer'][i]+': '+direct);
+  lines.push([`ที่ผ่านมา ${subj}ของคุณเกี่ยวกับ “${m[0]}” ตอนนี้กำลังเจอ “${m[1]}” และต่อไปจะไปทาง “${m[2]}”`,`Rond ${subj} speelde eerst “${m[0]}”, nu draait het om “${m[1]}” en straks om “${m[2]}”.`,`With ${subj}, it began with “${m[0]}”, it’s now about “${m[1]}”, and next comes “${m[2]}”.`][i]);
+  if(!risky){
+   hits.forEach(j=>lines.push(TOPICS[j][i+1][k]));
+   lines.push(['ผลที่น่าจะเป็น','Meest waarschijnlijke uitkomst','Most likely outcome'][i]+': '+
+    [[`${subj}น่าจะออกมาดี เพราะกำลังไปสู่ “${m[2]}”`,`${subj}น่าจะยังช้าหรือติดขัด ระวังเรื่อง “${m[2]}” และปรับแผนก่อน`,`${subj}ยังออกได้ทั้งสองทาง เรื่อง “${m[2]}” จะเป็นตัวตัดสิน`],[`Het loopt rond ${subj} waarschijnlijk goed af, met “${m[2]}” in het vooruitzicht.`,`Rond ${subj} gaat het waarschijnlijk trager dan je hoopt; let op “${m[2]}”.`,`Rond ${subj} kan het beide kanten op; “${m[2]}” geeft de doorslag.`],[`Things with ${subj} will likely turn out well, heading towards “${m[2]}”.`,`Things with ${subj} will likely be slower than you hope, so watch for “${m[2]}”.`,`Things with ${subj} could go either way, and “${m[2]}” will decide it.`]][i][k]+
+    (i?' ':' ')+[['ทิศทางดีขึ้นกว่าเดิม','ช่วงต่อไปต้องระวังมากขึ้น','พลังค่อนข้างคงที่'],['Het wordt beter dan het was.','De komende stap vraagt meer zorg.','De energie blijft vrij stabiel.'],['It’s improving from where it started.','The next step needs more care.','The energy stays fairly steady.']][i][d]);
+  }
+  const a=el('article'),p=el('p','','q');rich(p,lines.join('\n'));
+  a.append(el('h2',['สรุปรวมทั้ง 3 ใบ','De 3 kaarten samen','All 3 cards together'][i]),p);box.append(a);
+ }
+ return box;
+}
 function conclude(r,box){
  if(sensitive(r.q)&&(r.yn||r.ab))box.append(el('p',t('For health, money or legal questions the cards don’t pick an answer. A professional can help you decide.')));
  if(!sensitive(r.q)&&(r.yn||r.ab)){const v=el('article');v.append(el('h2',leaning(r)));box.append(v)}
  const a=el('article'),p=el('p','','q'),b=el('button',t('Explain in easy words'),'go');
  rich(p,view(r).note||quick(r));a.append(el('h2',t('Your conclusion')),p,b);box.append(a);const sup=el('div');box.append(sup);if(r.note||!window.claude)support(r,sup);
+ if(!window.claude){let v;b.onclick=()=>{if(v){v.remove();v=null}else{v=themed(r);a.append(v)}};return}
  if(r.note){b.remove();return}
  b.hidden=true;
  sampling.then(sample=>{if(!sample)return;b.hidden=false;
@@ -775,4 +961,4 @@ mute.onclick=()=>{quiet=!quiet;if(quiet)shuffleClip.pause();try{localStorage.set
 $('#open').onclick=()=>{const c=$('#cover');if(c.classList.contains('lift'))return;c.classList.add('lift');setTimeout(()=>{c.classList.add('opening');sparks($('#open'),45);$('main').inert=false;setTimeout(()=>c.remove(),1800)},950)};
 
 for(const at of ['main','#cover']){const c=document.createElement('small');c.className='copy';c.textContent='© 2026 Paeng. All rights reserved.';document.querySelector(at)?.append(c)}
-</script></body></html>
+</script><script>document.querySelectorAll('.copy').forEach(e=>e.textContent+=' · v6')</script></body></html>

@@ -525,12 +525,29 @@ async function resultImage(r){
  g.textAlign='center';g.fillStyle='#4a2c1a';g.font='22px system-ui,sans-serif';g.fillText('© 2026 Paeng. All rights reserved.',W/2,H-138);
  return new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('no image')),'image/png'));
 }
+async function showPicture(name,data,d){
+ const w=(th,nl,en)=>({th,nl,en})[lang]||en;
+ const url=await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(data)});
+ const o=el('div'),img=new Image(),bar=el('div'),save=el('button',w('เซฟรูป','Foto bewaren','Save photo'),'go'),close=el('button',w('ปิด','Sluiten','Close'),'go');
+ o.id='pic';o.style.cssText='position:fixed;inset:0;z-index:999;background:rgba(30,16,8,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px';
+ img.src=url;img.alt='My Tarot';img.style.cssText='max-width:100%;max-height:72vh;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;pointer-events:auto';
+ bar.style.cssText='display:flex;gap:12px;justify-content:center';bar.append(save,close);
+ const tip=el('p',w('หรือกดค้างที่รูป แล้วเลือกบันทึกรูป','Of houd de foto ingedrukt en kies bewaren.','Or press and hold the photo, then choose save.'));
+ tip.style.cssText='color:#f3e3c2;text-align:center;margin:0';
+ save.onclick=async()=>{
+  const file=new File([data],name,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}}
+  else d.save({filename:name,data});
+ };
+ close.onclick=()=>o.remove();
+ o.append(img,bar,tip);document.body.append(o);
+}
 function downloadButton(r,box){
  const wrap=el('div','','row save'),b=el('button',t('Download my results'),'go'),msg=el('p','');msg.setAttribute('role','status');
  wrap.hidden=true;wrap.append(b,msg);box.append(wrap);
  downloading.then(d=>{if(!d)return;wrap.hidden=false;
   b.onclick=async()=>{b.disabled=true;msg.textContent=t('Preparing your picture…');
-   try{await d.save({filename:'my-tarot-'+r.t+'.png',data:await resultImage(r)});msg.textContent=''}
+   try{const name='my-tarot-'+r.t+'.png',data=await resultImage(r);if(window.claude)await d.save({filename:name,data});else await showPicture(name,data,d);msg.textContent=''}
    catch(e){msg.textContent=t('The picture wasn’t saved. Tap the button to try again.')}
    b.disabled=false};
  });
@@ -703,6 +720,15 @@ function themed(r){
   a.append(el('h2',labels[k]+': '+cardName(c.i)+(c.r?t(' (reversed)'):'')));
   rich(p,THEMES.map((n,j)=>n[i]+': '+T[e][j]).join('\n'));
   a.append(el('p',meaning(c)),p);box.append(a)});
+ if(r.cards.length==3&&!r.ab){
+  const [m0,m1,m2]=r.cards.map(c=>'“'+meaning(c).replace(/\s*[:：]\s*/,' ')+'”'),v=r.cards.map(score),n=v[0]+v[1]+v[2],k=n>0?0:n<0?1:2,d=v[2]>v[0]?0:v[2]<v[0]?1:2;
+  const lines=[[`เริ่มจาก ${m0} ตอนนี้เป็นเรื่อง ${m1} และกำลังไปสู่ ${m2}`,`Het begon met ${m0}, nu draait het om ${m1} en het gaat richting ${m2}.`,`It started with ${m0}, now it’s about ${m1}, and it’s heading towards ${m2}.`][i]+' '+
+   [['ทิศทางกำลังดีขึ้นกว่าเดิม','ช่วงต่อไปต้องระวังมากขึ้น','พลังค่อนข้างคงที่'],['Het wordt beter dan het was.','De komende stap vraagt meer zorg.','De energie blijft vrij stabiel.'],['Things are moving in a better direction.','The next step needs more care.','The energy stays fairly steady.']][i][d]];
+  if(!sensitive(r.q))lines.push(['ผลที่น่าจะเป็น','Meest waarschijnlijke uitkomst','Most likely outcome'][i]+': '+
+   [['น่าจะออกมาดี ถ้าคุณลงมือต่อเนื่อง','น่าจะยังติดขัดหรือช้ากว่าที่หวัง ควรปรับแผนก่อน','ยังออกได้ทั้งสองทาง สิ่งที่คุณทำต่อจากนี้จะเป็นตัวตัดสิน'],['Het loopt waarschijnlijk goed af als je doorzet.','Het gaat waarschijnlijk stroever of trager dan je hoopt, dus pas je plan aan.','Het kan beide kanten op; wat je nu doet geeft de doorslag.'],['It will likely turn out well if you keep at it.','It will likely be slower or harder than you hope, so adjust your plan first.','It could go either way, and what you do next will decide it.']][i][k]);
+  const a=el('article'),p=el('p','','q');rich(p,lines.join('\n'));
+  a.append(el('h2',['สรุปรวมทั้ง 3 ใบ','De 3 kaarten samen','All 3 cards together'][i]),p);box.append(a);
+ }
  return box;
 }
 function conclude(r,box){

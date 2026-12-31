@@ -1,5 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="My Tarot">
+<meta property="og:description" content="Ask a question, shuffle and pick your cards.">
+<meta property="og:image" content="https://paaang.github.io/tarot-thumbnail.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="description" content="Ask a question, shuffle and pick your cards.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://paaang.github.io/tarot-thumbnail.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Tarot</title>
 <meta name="claude:search" content="A tarot reading app. Type a question, shuffle, pick one or three cards from the 78-card Rider–Waite deck, get a simple conclusion and keep a history of readings.">
@@ -19,7 +28,7 @@ button[aria-pressed=true],button.go{background:var(--ink);color:var(--bg)}
 button:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 button:disabled{opacity:.4}
 textarea{width:100%;min-height:90px;font:400 1rem Arsenal,"Noto Sans Thai",sans-serif;padding:12px;border-radius:6px;border:1px solid var(--ink);background:var(--bg);color:var(--ink)}
-#deck{display:flex;flex-wrap:wrap;padding:12px 26px 0 0}
+#deck{display:flex;flex-wrap:wrap;justify-content:center;padding:12px 16px 0 0}
 .back{width:44px;height:70px;margin:0 -16px 8px 0;padding:0;border-radius:5px;border:1px solid #fff;background:#141414;color:#fff;box-shadow:0 0 0 1px #141414}
 .back.picked{transform:translateY(-10px);background:#fff;color:#141414}
 .mix .back{animation:mix .35s 3 alternate}
@@ -238,6 +247,63 @@ body main article h2,body main article h3{font-family:"Noto Serif","Noto Serif T
 
 body main>.row.langs{flex:none;justify-content:center;margin:8px 0 0!important;padding:0}
 body main .scroll{padding-top:10px}
+
+/* compact controls so the whole question screen fits on a phone, also with larger system text */
+body main button:not([data-lang]):not(.back){font-size:.84rem!important;border-width:7px 10px!important;min-height:34px!important;padding:1px 2px!important;line-height:1.3!important;margin-inline:2px!important}
+body main button#shuf:not([data-lang]):not(.back){min-width:150px;min-height:38px!important;margin-top:calc(6px + .8vh)!important}
+body main textarea{height:78px!important;min-height:78px!important;font-size:.9rem!important;border-width:12px!important}
+body main textarea+.row,body main .row{margin-top:calc(2px + .6vh)}
+
+/* calmer reading text with more room at both edges */
+body main .scroll{padding-inline:16px}
+body main .scroll p{font-size:.9rem!important;line-height:1.7!important}
+body main .scroll small{font-size:.75rem}
+body main article h2,body main article h3{font-size:1.1rem!important}
+
+body main article>button:not([data-lang]):not(.back){display:block!important;width:fit-content!important;margin:14px auto 0!important}
+body main input.follow,body main #ab input{font-size:.9rem!important;width:100%;box-sizing:border-box}
+
+/* the save button sits halfway between the divider lines */
+body main .row.save{margin:0!important;padding:18px 0!important;gap:0}
+body main .row.save>button{margin-top:0!important;margin-bottom:0!important}
+body main .row.save>p:empty{display:none}
+
+body main #hist article:has(.row.save){padding-bottom:0!important}
+/* quieter language flags */
+body main button[data-lang]{width:28px!important;height:20px!important;margin:0 8px!important;box-shadow:0 1px 2px #0004!important;opacity:.45}
+body main button[data-lang][aria-pressed=true]{opacity:.95;outline-width:1px!important}
+
+/* language flags sit at the bottom, between the two candles */
+body main{padding-bottom:calc(var(--w)*.25)!important;box-sizing:border-box}
+body main>.row.langs{position:absolute;left:0;right:0;bottom:calc(var(--w)*.194 - 3px);margin:0!important;z-index:3}
+body main textarea{height:94px!important;min-height:94px!important}
+
+/* New reading and History always share one line, even with long words or large system text */
+body main nav{display:flex;flex-wrap:nowrap!important;justify-content:center;gap:8px}
+body main #nRead:not([data-lang]):not(.back),body main #nHist:not([data-lang]):not(.back){white-space:nowrap;min-width:0!important;margin:0!important;border-width:7px 7px!important;padding:1px 0!important;font-size:min(.72rem,3.2vw)!important}
+
+
+/* smaller drawn cards, so a whole card and its name fit on a phone screen */
+body main article svg,body main article img{width:min(128px,36vw)!important;height:auto!important;display:block;margin-inline:auto!important}
+
+.copy{position:absolute;left:0;right:0;text-align:center;font:9px/1.3 system-ui,sans-serif!important;letter-spacing:.02em;pointer-events:none;z-index:5}
+body main>.copy{bottom:calc(var(--w,100vw)*.127);color:#4a2c1a}
+#cover>.copy{bottom:max(10px,env(safe-area-inset-bottom));color:#f6e2b8;text-shadow:0 1px 3px #000}
+
+/* iPad and other large screens: centred text column and bigger buttons */
+@media (min-width:700px) and (min-height:700px){
+ body main .scroll p,body main .scroll article>small,body main .scroll article>h4{padding-inline:max(0px,calc((100% - 440px)/2))!important;box-sizing:border-box}
+ body main .scroll p{font-size:1rem!important}
+ body main textarea,body main input.follow,body main #ab input{max-width:480px;margin-inline:auto!important;display:block}
+ html body main button:not([data-lang]):not(.back){font-size:1.15rem!important;border-width:11px 16px!important;min-height:54px!important;padding:2px 8px!important;margin-inline:6px!important}
+ html body main button#shuf:not([data-lang]):not(.back){min-width:220px;min-height:60px!important}
+ html body main #nRead:not([data-lang]):not(.back),html body main #nHist:not([data-lang]):not(.back){font-size:1.15rem!important;border-width:11px 16px!important;padding:2px 8px!important}
+ html body main button[data-lang]{width:40px!important;height:28px!important;margin:0 14px!important}
+ html body main article>button:not([data-lang]):not(.back){margin-inline:auto!important}
+ body main textarea,body main input.follow,body main #ab input{font-size:1rem!important}
+ body main .scroll .row:not(.langs){max-width:400px;margin-inline:auto!important;margin-top:14px;justify-content:center}
+ .copy{font-size:12px!important}
+}
 </style></head><body>
 <div id="cover"><button id="open"><span>My Tarot</span></button></div>
 <main inert>
@@ -304,12 +370,12 @@ document.head.appendChild(document.createElement('style')).textContent='.back{ba
 let lang='en';try{lang=localStorage.getItem('lang')||'en'}catch(e){}
 // [Thai, Dutch, English]
 const D={
-'New reading':['คำถาม','Nieuwe lezing','New reading'],'History':['ประวัติคำทำนาย','Geschiedenis','History'],
+'New reading':['ตั้งคำถามใหม่','Nieuwe lezing','New reading'],'History':['ประวัติคำทำนาย','Geschiedenis','History'],
 'q':['ตั้งจิตอธิษฐาน แล้วพิมพ์คำถามของคุณที่นี่...','Vertel, wat zit je dwars?','So, what’s on your mind?'],
 'optA':['ตัวเลือก A','Dit: je eerste optie','This: your first option'],'optB':['ตัวเลือก B','Dat: je tweede optie','That: your second option'],
 '1 card':['1 ใบ','1 kaart'],'3 cards':['3 ใบ','3 kaarten'],'This or That':['เลือก A หรือ B','Dit of dat'],'Yes or No':['ใช่ หรือ ไม่ใช่','Ja of nee'],
 'Shuffle the deck':['สับไพ่','Schud de kaarten'],
-'Past':['อดีต','Verleden'],'Present':['ตอนนี้','Nu'],'Future':['อนาคต','Toekomst'],'Your card':['ไพ่ของคุณ','Jouw kaart'],'Your answer':['คำตอบของคุณ','Jouw antwoord'],'This':['อันนี้','Dit'],'That':['อันนั้น','Dat'],
+'Past':['อดีต','Verleden'],'Present':['ตอนนี้','Nu'],'Future':['อนาคต','Toekomst'],'Your card':['ไพ่ของคุณ','Jouw kaart'],'Your answer':['คำตอบของคุณ','Jouw antwoord'],'This':['ทางเลือก A','Dit'],'That':['ทางเลือก B','Dat'],
 ' (reversed)':[' (กลับหัว)',' (omgekeerd)'],'Outlook: ':['แนวโน้ม: ','Vooruitzicht: '],'positive':['ดีเลย','positief'],'challenging':['ต้องสู้หน่อย','best pittig'],'neutral':['กลาง ๆ','neutraal'],
 '✅ YES':['✅ ใช่เลย','✅ JA'],'❌ NO':['❌ ไม่นะ','❌ NEE'],'🤔 MAYBE, not clear yet':['🤔 อาจจะ ยังไม่ชัดนะ','🤔 MISSCHIEN, nog niet duidelijk'],
 '⚖️ Both choices look equal':['⚖️ สองทางสูสีกันเลย','⚖️ Het is echt gelijkspel'],'🌞 The cards favour: ':['🌞 ไพ่เชียร์: ','🌞 De kaarten kiezen: '],
@@ -322,7 +388,7 @@ const D={
 '(This explanation couldn’t be saved.)':['(คำอธิบายนี้เซฟไม่ได้นะ)','(Deze uitleg kon niet bewaard worden.)'],
 'Download my results':['บันทึกคำทำนาย','Download mijn kaarten','Save my cards'],'Preparing your picture…':['กำลังทำรูปให้…','Ik maak je plaatje…'],'The picture wasn’t saved. Tap the button to try again.':['รูปยังไม่เซฟนะ กดอีกทีได้เลย','Niet opgeslagen. Tik nog eens op de knop.'],
 'Write both choices first.':['ใส่ให้ครบสองตัวเลือกก่อนนะ','Vul eerst allebei je opties in.','Fill in both options first, yeah?'],'Shuffling…':['กำลังสับไพ่…','Even schudden…'],
-'Pick a card for “This” first, then one for “That”.':['หยิบใบของ “อันนี้” ก่อน แล้วค่อย “อันนั้น” นะ','Eerst een kaart voor “Dit”, dan een voor “Dat”.'],
+'Pick a card for “This” first, then one for “That”.':['หยิบไพ่ของ “ทางเลือก A” ก่อน แล้วค่อย “ทางเลือก B” นะ','Eerst een kaart voor “Dit”, dan een voor “Dat”.'],
 'pick':['นึกถึงคำถามแล้วหยิบเลย จำนวนใบ: ','Denk aan je vraag en pak je kaarten: ','Think about your question and grab your cards: '],'picked':['หยิบแล้ว ','Gepakt: ','Picked: '],
 'Saving…':['กำลังเซฟ…','Aan het bewaren…'],'Saved to History.':['เซฟไว้ให้แล้วนะ','Staat in je geschiedenis!','Saved it for you.'],
 'Couldn’t save online, so this reading is kept on this device only.':['เซฟออนไลน์ไม่ได้ เก็บไว้ในเครื่องนี้แทนนะ','Online bewaren lukte niet, dus hij staat alleen op dit toestel.'],
@@ -351,7 +417,7 @@ const dutch=x=>{
  cards.forEach((d,i)=>{if(i>=22||/^(The |Wheel)/.test(d.name)){const n=i<22?NAMES.nl[i]:RANK.nl[(i-22)%14]+' van '+SUIT.nl[Math.floor((i-22)/14)];x=x.split(d.name).join(n)}});
  [['The cards lean towards','De kaarten zeggen'],['Your answer','Jouw antwoord'],['Past','Verleden'],['Present','Nu'],['Future','Toekomst'],['Conclusion','Conclusie'],['This','Dit'],['That','Dat']].forEach(([a,b])=>{x=x.replace(new RegExp('^'+a+'(?=[ :(,])','gm'),b)});
  return x};
-const view=r=>{const v={...r,...r.tr?.[trKey(lang)]};if(v.note){v.note=clean(v.note);if(lang=='nl')v.note=dutch(v.note)}return v};
+const view=r=>{const v={...r,...r.tr?.[trKey(lang)]};if(lang=='th'&&v.q)v.q=v.q.replace(/^(อันนี้|This)\s*:/m,'ทางเลือก A:').replace(/^(อันนั้น|That)\s*:/m,'ทางเลือก B:');if(v.note){v.note=clean(v.note);if(lang=='nl')v.note=dutch(v.note)}return v};
 const needs=r=>!r.tr?.[trKey(lang)]&&((r.q&&r.lang!=lang&&!['Which should I choose?','A general reading'].includes(r.q))||(r.note&&r.noteLang!=lang));
 async function translate(list){
  const sample=await sampling,target=lang,todo=list.filter(needs).slice(0,6);
@@ -415,29 +481,52 @@ async function resultImage(r){
  const imgs=await Promise.all(r.cards.map(async c=>{const im=new Image();im.src=HIRES[c.i][2];await im.decode();return im}));
  const seg=new Intl.Segmenter(undefined,{granularity:'word'});
  const wrap=(text,font,max)=>{g.font=font;return String(text).split('\n').flatMap(par=>{const out=[''];for(const {segment} of seg.segment(par)){const t=out[out.length-1]+segment;if(out[out.length-1]&&g.measureText(t).width>max)out.push(segment.trimStart());else out[out.length-1]=t}return out})};
- const labels=labelsOf(r),cw=r.cards.length==3?300:420,ch=Math.round(cw*527/300),gap=30;
- const items=[];let y=70;
- const text=(t,size,bold)=>{const font=(bold?'700 ':'400 ')+size+F;wrap(t,font,W-140).forEach(line=>{y+=size*1.4;items.push([line,font,y])});y+=14};
- text('My Tarot',60,true);text(t(view(r).q),36,true);
- const top=y+60;y=top+ch+110;
- if(!sensitive(r.q)&&(r.yn||r.ab))text((r.yn?t('Answer: '):r.ab?'':t('The cards lean: '))+leaning(r).replace(/^\S+\s/,''),34,true);
+ const labels=labelsOf(r),n=r.cards.length,gap=24,cw=n==3?240:n==2?330:380,ch=Math.round(cw*527/300),L=150,TW=W-2*L,ink='#3a1f12',brown='#6b442b';
+ // the app's own frame art, read from the page so both builds share it
+ const art=await Promise.all([...getComputedStyle(document.querySelector('main')).backgroundImage.matchAll(/url\("?([^")]+)"?\)/g)].map(async m=>{const im=new Image();im.src=m[1];try{await im.decode();return im}catch(e){return null}}));
+ const [head,foot,side,paper]=art;
+ const items=[];let y=455;
+ const text=(t,size,bold,centre)=>{const font=(bold?'700 ':'400 ')+size+F;
+  String(t).split('\n').forEach(par=>{
+   const label=!bold&&par.match(/^[^:：\n]{1,30}:/)?.[0].length||0;let left=label;
+   wrap(par,font,TW-(label?20:0)).forEach(line=>{y+=size*1.5;items.push({line,font,y,centre,bold,size,label:Math.min(left,line.length)});left=Math.max(0,left-line.length-1)});
+   y+=par?6:0});
+  y+=18};
+ text(t(view(r).q),38,true,true);
+ const top=y+40,names=r.cards.map(c=>[cardName(c.i),...(c.r?[t(' (reversed)').trim()]:[])].flatMap(x=>wrap(x,'700 26'+F,cw)));
+ y=top+56+ch+36+Math.max(...names.map(a=>a.length))*34+30;
+ if(!sensitive(r.q)&&(r.yn||r.ab))text((r.yn?t('Answer: '):r.ab?'':t('The cards lean: '))+leaning(r).replace(/^\S+\s/,''),36,true,true);
  text(tidy(view(r).note||quick(r)),30);
- text(new Date(r.t).toLocaleDateString(locale()),24);
- cv.width=W;cv.height=y+50;
- g.fillStyle='#f8dfc6';g.fillRect(0,0,W,cv.height);g.fillStyle='#80573a';g.textAlign='left';
- items.forEach(([line,font,ly])=>{g.font=font;g.fillText(line,70,ly)});
+ text(new Date(r.t).toLocaleDateString(locale()),24,false,true);
+ cv.width=W;cv.height=Math.max(Math.ceil(y+300),1620);
+ const H=cv.height,h=im=>Math.round(W*im.height/im.width);
+ g.fillStyle='#ecd9b4';g.fillRect(0,0,W,H);
+ if(paper){g.fillStyle=g.createPattern(paper,'repeat');g.fillRect(0,0,W,H)}
+ if(side)for(let sy=0;sy<H;sy+=h(side))g.drawImage(side,0,sy,W,h(side));
+ if(head){g.drawImage(head,0,0,W,h(head))}
+ if(foot){g.drawImage(foot,0,H-h(foot),W,h(foot))}
+ g.textBaseline='alphabetic';
+ items.forEach(it=>{
+  if(it.centre){g.textAlign='center';g.fillStyle=it.bold?ink:brown;g.font=it.font;g.fillText(it.line,W/2,it.y);return}
+  g.textAlign='left';let x=L;
+  if(it.label){const a=it.line.slice(0,it.label);g.font='700 '+it.size+F;g.fillStyle=ink;g.fillText(a,x,it.y);x+=g.measureText(a).width}
+  g.font=it.font;g.fillStyle=brown;g.fillText(it.line.slice(it.label),x,it.y)});
  g.textAlign='center';
- let x=(W-r.cards.length*cw-(r.cards.length-1)*gap)/2;
+ let x=(W-n*cw-(n-1)*gap)/2;
  r.cards.forEach((c,k)=>{
-  g.font='700 32'+F;g.fillText(labels[k],x+cw/2,top+20);
-  g.save();g.translate(x+cw/2,top+40+ch/2);if(c.r)g.rotate(Math.PI);g.drawImage(imgs[k],-cw/2,-ch/2,cw,ch);g.restore();
-  wrap(cardName(c.i)+(c.r?t(' (reversed)'):''),'400 24'+F,cw).forEach((line,n)=>g.fillText(line,x+cw/2,top+ch+72+n*28));
+  g.fillStyle=ink;g.font='700 32'+F;g.fillText(labels[k],x+cw/2,top+32);
+  // gilded card frame
+  g.save();g.shadowColor='rgba(58,31,18,.4)';g.shadowBlur=18;g.shadowOffsetY=8;g.fillStyle='#4a2a18';g.fillRect(x-8,top+48,cw+16,ch+16);g.restore();
+  g.strokeStyle='#c49a4a';g.lineWidth=3;g.strokeRect(x-4,top+52,cw+8,ch+8);
+  g.save();g.translate(x+cw/2,top+56+ch/2);if(c.r)g.rotate(Math.PI);g.drawImage(imgs[k],-cw/2,-ch/2,cw,ch);g.restore();
+  g.fillStyle=ink;g.font='700 26'+F;names[k].forEach((line,m)=>g.fillText(line,x+cw/2,top+ch+108+m*34));
   x+=cw+gap;
  });
+ g.textAlign='center';g.fillStyle='#4a2c1a';g.font='22px system-ui,sans-serif';g.fillText('© 2026 Paeng. All rights reserved.',W/2,H-138);
  return new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('no image')),'image/png'));
 }
 function downloadButton(r,box){
- const wrap=el('div','','row'),b=el('button',t('Download my results'),'go'),msg=el('p','');msg.setAttribute('role','status');
+ const wrap=el('div','','row save'),b=el('button',t('Download my results'),'go'),msg=el('p','');msg.setAttribute('role','status');
  wrap.hidden=true;wrap.append(b,msg);box.append(wrap);
  downloading.then(d=>{if(!d)return;wrap.hidden=false;
   b.onclick=async()=>{b.disabled=true;msg.textContent=t('Preparing your picture…');
@@ -684,4 +773,6 @@ const label=()=>{mute.textContent=quiet?'🔇':'🔊';mute.setAttribute('aria-la
 mute.onclick=()=>{quiet=!quiet;if(quiet)shuffleClip.pause();try{localStorage.setItem('quiet',quiet?'1':'0')}catch(e){}label()};
 
 $('#open').onclick=()=>{const c=$('#cover');if(c.classList.contains('lift'))return;c.classList.add('lift');setTimeout(()=>{c.classList.add('opening');sparks($('#open'),45);$('main').inert=false;setTimeout(()=>c.remove(),1800)},950)};
+
+for(const at of ['main','#cover']){const c=document.createElement('small');c.className='copy';c.textContent='© 2026 Paeng. All rights reserved.';document.querySelector(at)?.append(c)}
 </script></body></html>

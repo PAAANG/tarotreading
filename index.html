@@ -496,7 +496,9 @@ async function resultImage(r){
  const W=1080,cv=document.createElement('canvas'),g=cv.getContext('2d'),F='px "Playfair Display","Noto Sans Thai",sans-serif';
  await Promise.race([document.fonts.ready,new Promise(ok=>setTimeout(ok,2000))]);
  // onload with a time limit: Safari's image.decode() can fail or never finish
- const load=src=>new Promise((ok,no)=>{const im=new Image(),timer=setTimeout(()=>no(new Error('image timeout')),8000);im.onload=()=>{clearTimeout(timer);ok(im)};im.onerror=()=>{clearTimeout(timer);no(new Error('image error'))};im.src=src});
+ // decode our own pictures from their bytes (ImageBitmap), which Safari never treats as unsafe to export
+ const viaImg=src=>new Promise((ok,no)=>{const im=new Image(),timer=setTimeout(()=>no(new Error('image timeout')),8000);im.onload=()=>{clearTimeout(timer);ok(im)};im.onerror=()=>{clearTimeout(timer);no(new Error('image error'))};im.src=src});
+ const load=async src=>{if(window.createImageBitmap&&src.startsWith('data:')){try{const [head,body]=src.split(','),bin=atob(body);return await createImageBitmap(new Blob([Uint8Array.from(bin,ch=>ch.charCodeAt(0))],{type:head.slice(5).split(';')[0]}))}catch(e){}}return viaImg(src)};
  const imgs=await Promise.all(r.cards.map(async c=>{return load(HIRES[c.i][2])}));
  const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:'word'}):{segment:x=>String(x).split(/(\s+)/).map(segment=>({segment}))};
  const wrap=(text,font,max)=>{g.font=font;return String(text).split('\n').flatMap(par=>{const out=[''];for(const {segment} of seg.segment(par)){const t=out[out.length-1]+segment;if(out[out.length-1]&&g.measureText(t).width>max)out.push(segment.trimStart());else out[out.length-1]=t}return out})};
@@ -542,17 +544,20 @@ async function resultImage(r){
   x+=cw+gap;
  });
  g.textAlign='center';g.fillStyle='#4a2c1a';g.font='22px system-ui,sans-serif';g.fillText('© 2026 Paeng. All rights reserved.',W/2,H-138);
- const bin=atob(cv.toDataURL('image/jpeg',.9).split(',')[1]);
+ let url;try{url=cv.toDataURL('image/jpeg',.9)}catch(e){return cv} // export refused: hand back the drawing itself
+ const bin=atob(url.split(',')[1]);
  return new Blob([Uint8Array.from(bin,ch=>ch.charCodeAt(0))],{type:'image/jpeg'});
 }
 async function showPicture(name,data,d){
  const w=(th,nl,en)=>({th,nl,en})[lang]||en;
- const url=await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(data)});
- const o=el('div'),img=new Image(),bar=el('div'),save=el('button',w('เซฟรูป','Foto bewaren','Save photo'),'go'),close=el('button',w('ปิด','Sluiten','Close'),'go');
+ const shot=data instanceof HTMLCanvasElement;
+ const url=shot?'':await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(data)});
+ const o=el('div'),img=shot?data:new Image(),bar=el('div'),save=el('button',w('เซฟรูป','Foto bewaren','Save photo'),'go'),close=el('button',w('ปิด','Sluiten','Close'),'go');
  o.id='pic';o.style.cssText='position:fixed;inset:0;z-index:999;background:rgba(30,16,8,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px';
- img.src=url;img.alt='My Tarot';img.style.cssText='max-width:100%;max-height:72vh;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;pointer-events:auto';
- bar.style.cssText='display:flex;gap:12px;justify-content:center';bar.append(save,close);
+ if(!shot){img.src=url;img.alt='My Tarot'}img.style.cssText='max-width:100%;max-height:72vh;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;pointer-events:auto';
+ bar.style.cssText='display:flex;gap:12px;justify-content:center';if(shot)bar.append(close);else bar.append(save,close);
  const tip=el('p',w('หรือกดค้างที่รูป แล้วเลือกบันทึกรูป','Of houd de foto ingedrukt en kies bewaren.','Or press and hold the photo, then choose save.'));
+ if(shot)tip.textContent=w('เครื่องนี้ไม่ให้เซฟรูปโดยตรง ถ่ายภาพหน้าจอได้เลย','Bewaren is hier geblokkeerd. Maak een schermafbeelding.','This device blocks saving. Take a screenshot to keep it.');
  tip.style.cssText='color:#f3e3c2;text-align:center;margin:0';
  save.onclick=async()=>{
   const file=new File([data],name,{type:'image/jpeg'});
@@ -961,4 +966,4 @@ mute.onclick=()=>{quiet=!quiet;if(quiet)shuffleClip.pause();try{localStorage.set
 $('#open').onclick=()=>{const c=$('#cover');if(c.classList.contains('lift'))return;c.classList.add('lift');setTimeout(()=>{c.classList.add('opening');sparks($('#open'),45);$('main').inert=false;setTimeout(()=>c.remove(),1800)},950)};
 
 for(const at of ['main','#cover']){const c=document.createElement('small');c.className='copy';c.textContent='© 2026 Paeng. All rights reserved.';document.querySelector(at)?.append(c)}
-</script><script>document.querySelectorAll('.copy').forEach(e=>e.textContent+=' · v6')</script></body></html>
+</script><script>document.querySelectorAll('.copy').forEach(e=>e.textContent+=' · v7')</script></body></html>

@@ -1,5 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2a1710">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Tarot">
 <meta property="og:type" content="website">
 <meta property="og:title" content="My Tarot">
 <meta property="og:description" content="Ask a question, shuffle and pick your cards.">
@@ -1045,4 +1051,4 @@ mute.onclick=()=>{quiet=!quiet;if(quiet)shuffleClip.pause();try{localStorage.set
 $('#open').onclick=()=>{const c=$('#cover');if(c.classList.contains('lift'))return;c.classList.add('lift');setTimeout(()=>{c.classList.add('opening');sparks($('#open'),45);$('main').inert=false;setTimeout(()=>c.remove(),1800)},950)};
 
 for(const at of ['main','#cover']){const c=document.createElement('small');c.className='copy';c.textContent='© 2026 Paeng. All rights reserved.';document.querySelector(at)?.append(c)}
-</script><script>document.querySelectorAll('.copy').forEach(e=>e.textContent+=' · v10')</script></body></html>
+</script><script>document.querySelectorAll('.copy').forEach(e=>e.textContent+=' · v11')</script></body></html>

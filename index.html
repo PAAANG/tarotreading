@@ -823,12 +823,33 @@ T:['เช็กสัญญาณที่ไม่ชัดก่อนเช�
 // energy of each card: 22 majors, then Wands, Cups, Swords, Pentacles
 const ENERGY='NKWGKKLMBWMBWEBTHSTSNS'+'NBGSCSCMBHNMSK'+'NLLWHWBESSLLLB'+'NBHWCETTHENMBK'+'NBKTHGWKSSKKGG';
 const REV={N:'W',G:'W',S:'W',L:'W',K:'W',M:'W',B:'T',W:'M',C:'B',H:'B',E:'W',T:'B'};
+// reversed cards have their own theme lines: Wands, Cups, Swords, Pentacles, Major Arcana
+const REVT={
+th:[['ไฟในใจแผ่วหรือใจร้อนไป ค่อย ๆ คุยกัน','อย่ารีบลุยจนพลาด เช็กแผนก่อนลงมือ','ระวังจ่ายตามอารมณ์','แรงจูงใจตก ตั้งเป้าเล็ก ๆ ให้ทำได้','อย่าฝืนจนหมดแรง','รอให้พร้อมก่อนค่อยเสี่ยง'],
+['มีความรู้สึกที่ยังไม่ได้พูด ลองซื่อตรงกับใจตัวเอง','อารมณ์อาจปนกับงาน แยกให้ออก','อย่าใช้เงินเพื่อปลอบใจตัวเอง','ใจลอย หาที่เงียบแล้วเริ่มทีละนิด','ใส่ใจอารมณ์ของตัวเอง ระบายให้คนที่ไว้ใจฟัง','อย่าเพิ่งหวังจนเกินจริง'],
+['คำพูดอาจบาดใจ คิดก่อนพูด','ข้อมูลยังไม่ชัด ถามให้แน่ใจ','อ่านเงื่อนไขให้ดีก่อนตกลง','คิดวนจนสับสน จดออกมาเป็นข้อ ๆ','พักความคิดและนอนให้พอ','อย่าตัดสินใจตอนหัวร้อน'],
+['อาจยุ่งจนลืมให้เวลากัน','จัดลำดับงานใหม่ ทำทีละอย่าง','เช็กรายจ่ายและกันเงินสำรอง','พื้นฐานยังไม่แน่น กลับไปทบทวน','กินและพักให้เป็นเวลา','ผลตอบแทนมาช้า อย่าเพิ่งท้อ'],
+['มีเรื่องในใจที่ยังไม่ยอมปล่อย ซึ่งกระทบความสัมพันธ์','อาจติดกับวิธีเดิม ลองเปิดมุมมองใหม่','เลี่ยงการเสี่ยงก้อนใหญ่ตอนนี้','บทเรียนเดิมวนกลับมา ลองเรียนรู้อีกมุม','สังเกตสิ่งที่กดดันใจมานาน','โชคจะเปิดเมื่อคุณยอมเปลี่ยน']],
+nl:[['De vonk is flauw of je gaat te snel; praat rustig.','Stort je er niet te snel in; controleer eerst je plan.','Pas op met impulsief uitgeven.','Weinig motivatie; stel kleine doelen.','Ga niet door tot je leeg bent.','Wacht tot je klaar bent voor je risico neemt.'],
+['Er is iets onuitgesproken; wees eerlijk met jezelf.','Gevoelens lopen door je werk; houd ze uit elkaar.','Koop niet om jezelf te troosten.','Je bent afgeleid; zoek rust en begin klein.','Let op je gemoed en deel het met iemand.','Verwacht nog niet te veel.'],
+['Woorden kunnen kwetsen; denk eerst na.','De informatie is niet helder; vraag door.','Lees de voorwaarden goed.','Je denkt in cirkels; schrijf het op.','Geef je hoofd rust en slaap genoeg.','Beslis niet als je boos bent.'],
+['Door drukte schiet tijd voor elkaar erbij in.','Herschik je taken en doe één ding tegelijk.','Check je uitgaven en houd een buffer.','De basis zit nog niet vast; herhaal.','Eet en rust op vaste tijden.','Resultaat komt traag; houd vol.'],
+['Iets dat je niet loslaat raakt je relatie.','Je zit vast in een oude aanpak; kijk anders.','Vermijd nu grote risico’s.','Een oude les komt terug; bekijk hem anders.','Let op wat al lang op je drukt.','Het geluk komt als je durft te veranderen.']],
+en:[['The spark is low or rushed, so talk it through slowly.','Don’t charge in; check your plan first.','Watch out for impulse spending.','Motivation dips, so set small goals.','Don’t push until you’re drained.','Wait until you’re ready before taking a risk.'],
+['Something is unsaid; be honest with yourself.','Feelings may spill into work, so keep them apart.','Don’t shop to comfort yourself.','Your mind drifts; find quiet and start small.','Mind your mood and share it with someone.','Don’t raise your hopes too high yet.'],
+['Words could sting, so think before speaking.','Facts aren’t clear yet, so ask again.','Read the terms carefully.','Overthinking muddles you; write it down.','Rest your head and sleep enough.','Don’t decide while upset.'],
+['Being busy may crowd out time together.','Reorder your tasks and do one at a time.','Check your spending and keep a buffer.','The basics aren’t solid yet; review them.','Eat and rest at regular times.','Rewards come slowly, so don’t give up.'],
+['Something you won’t let go of affects the bond.','You may be stuck in an old way; look again.','Avoid big risks for now.','An old lesson returns; see it differently.','Notice what has weighed on you for a while.','Luck opens when you’re willing to change.']]};
 function themed(r){
  const i={th:0,nl:1,en:2}[lang]??2,T=[TH,NL,EN][i],labels=labelsOf(r),box=el('div');
+ const used={};
  r.cards.forEach((c,k)=>{
-  const e=c.r?REV[ENERGY[c.i]]:ENERGY[c.i],a=el('article'),p=el('p','','q');
+  const a=el('article'),p=el('p','','q'),suit=c.i<22?4:Math.floor((c.i-22)/14),key=c.r?'r'+suit:ENERGY[c.i];
+  const set=c.r?REVT[['th','nl','en'][i]][suit]:T[ENERGY[c.i]];
   a.append(el('h2',labels[k]+': '+cardName(c.i)+(c.r?t(' (reversed)'):'')));
-  rich(p,THEMES.map((n,j)=>n[i]+': '+T[e][j]).join('\n'));
+  // two cards with the same theme lines: say so once instead of repeating them
+  if(used[key]!=null)p.textContent=[`ด้านความรัก งาน เงิน และเรื่องอื่น ๆ ใบนี้ย้ำเหมือน${labels[used[key]]} ให้ใส่ใจเรื่องนี้เป็นพิเศษ`,`Voor liefde, werk, geld en de rest benadrukt deze kaart hetzelfde als “${labels[used[key]]}”, dus let hier extra op.`,`For love, work, money and the rest, this card repeats “${labels[used[key]]}”, so give it extra attention.`][i];
+  else{used[key]=k;rich(p,THEMES.map((n,j)=>n[i]+': '+set[j]).join('\n'))}
   a.append(el('p',meaning(c)),p);box.append(a)});
  if(r.cards.length==3&&!r.ab){
   const m=r.cards.map(c=>meaning(c).replace(/\s*[:：]\s*/,' – ')),v=r.cards.map(score),n=v[0]+v[1]+v[2],k=n>0?0:n<0?1:2,d=v[2]>v[0]?0:v[2]<v[0]?1:2;
@@ -1024,4 +1045,4 @@ mute.onclick=()=>{quiet=!quiet;if(quiet)shuffleClip.pause();try{localStorage.set
 $('#open').onclick=()=>{const c=$('#cover');if(c.classList.contains('lift'))return;c.classList.add('lift');setTimeout(()=>{c.classList.add('opening');sparks($('#open'),45);$('main').inert=false;setTimeout(()=>c.remove(),1800)},950)};
 
 for(const at of ['main','#cover']){const c=document.createElement('small');c.className='copy';c.textContent='© 2026 Paeng. All rights reserved.';document.querySelector(at)?.append(c)}
-</script><script>document.querySelectorAll('.copy').forEach(e=>e.textContent+=' · v9')</script></body></html>
+</script><script>document.querySelectorAll('.copy').forEach(e=>e.textContent+=' · v10')</script></body></html>

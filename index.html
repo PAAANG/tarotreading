@@ -461,7 +461,7 @@ function applyLang(){
 let saved,yesno=false,count=3,order=[],picked=[],mem=[],col=null,busy=false;
 const rnd=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
 function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
-const labelsOf=r=>(r.yn?['Your answer']:r.ab?['This','That']:r.cards.length==3?['Past','Present','Future']:['Your card']).map(t);
+const labelsOf=r=>r.cards.length==3&&!r.ab&&isForecast(r)?({th:['ช่วงแรก','ช่วงกลาง','ช่วงท้าย'],nl:['Begin','Midden','Later'],en:['Early','Middle','Later']})[lang]||['Early','Middle','Later']:(r.yn?['Your answer']:r.ab?['This','That']:r.cards.length==3?['Past','Present','Future']:['Your card']).map(t);
 const score=c=>{const v={'+':1,'0':0,'-':-1}[tone[c.i]];return c.r?(v>0?-1:0):v};
 const outlook=n=>n>0?'positive':n<0?'challenging':'neutral';
 function show(r,box){
@@ -619,6 +619,29 @@ const TOPICS=[
   ['Je project heeft de wind mee; laat mensen het proberen.','Je project heeft nog werk nodig; vraag echte gebruikers om feedback.','Je project heeft potentie, maar vraagt nog promotie en bijschaven.'],
   ['Your project has momentum, so let people try it.','Your project still needs work; ask real users what they think.','Your project has potential, but needs more promoting and polishing.']]];
 const SUBJECT=[['ภาษา','de taal','the language'],['การเรียน','je studie','your studies'],['การสมัครงาน','je sollicitatie','your job hunt'],['ความรัก','de liefde','love'],['คนใกล้ตัว','je naasten','your people'],['งาน','je werk','work'],['บ้านหรือการย้าย','wonen','your home'],['การเดินทาง','je reis','your trip'],['การเงิน','geld','money'],['โปรเจกต์','je project','your project']];
+// "What will 2027 be like?" questions get a description of the period, card by card
+function isForecast(r){
+ if(r.yn||r.ab)return false;
+ const q=String(r.q).split('\n')[0].toLowerCase();
+ if(sensitive(q))return false;
+ if(/จะเป็นยังไง|เป็นยังไง|เป็นอย่างไร|จะเป็นไง|เป็นไงบ้าง|^how (will|is|would)\b|what will .* (be like|bring)|what does .* (hold|bring)|^hoe (wordt|is|gaat|zal)\b|wat brengt/.test(q))return true;
+ return /20\d\d|25\d\d|ปีหน้า|ปีนี้|เดือนหน้า|เดือนนี้|next (year|month)|this (year|month)|volgend jaar|dit jaar|volgende maand|deze maand/.test(q)&&!/ไหม|มั้ย|หรือ|อะไร|ไหน|ใคร|เมื่อ|ทำไม|ยังไง|^(will|should|can|am|do|does|what|when|why|who|how|which)\b|^(ga|moet|zal|kan|word|wat|wanneer|waarom|wie|hoe|welke)\b/.test(q);
+}
+const PHASE={
+th:{N:'มีเรื่องใหม่และโอกาสเริ่มต้นเข้ามา',G:'สิ่งที่ลงแรงไว้จะค่อย ๆ เติบโต',S:'บรรยากาศสดใส มีความสำเร็จให้ภูมิใจ',L:'ความสัมพันธ์และคนรอบตัวมีบทบาทมาก',B:'ต้องตัดสินใจและจัดสมดุลชีวิตให้ดี',W:'จังหวะจะช้าลง เป็นเวลาพักและทบทวน',M:'มีความเคลื่อนไหวและการเปลี่ยนแปลงที่รวดเร็ว',C:'มีแรงเสียดทานหรือการแข่งขันให้รับมือ',H:'มีเรื่องหนักใจที่ต้องค่อย ๆ ผ่านไป',E:'บางอย่างจะจบลงเพื่อเปิดทางให้สิ่งใหม่',K:'คุณจะได้ฝึกฝนจนเก่งขึ้นชัดเจน',T:'ต้องระวังสิ่งที่ดึงให้คุณติดอยู่กับที่'},
+nl:{N:'er komen nieuwe kansen en een frisse start',G:'wat je hebt opgebouwd groeit verder',S:'de sfeer is licht en er is succes om trots op te zijn',L:'relaties en mensen om je heen spelen een grote rol',B:'je moet keuzes maken en balans zoeken',W:'het tempo zakt, tijd om te rusten en na te denken',M:'er is beweging en er verandert snel veel',C:'er is wat wrijving of concurrentie',H:'er is iets zwaars waar je rustig doorheen gaat',E:'iets eindigt en maakt ruimte voor iets nieuws',K:'je oefent en wordt duidelijk beter',T:'let op wat je vasthoudt'},
+en:{N:'new chances and a fresh start come in',G:'what you’ve put effort into keeps growing',S:'things feel bright, with success to be proud of',L:'relationships and the people around you matter a lot',B:'you’ll need to make choices and keep your balance',W:'the pace slows, giving you time to rest and rethink',M:'there’s movement and things change quickly',C:'there’s some friction or competition to handle',H:'something feels heavy and takes time to get through',E:'something ends and makes room for the new',K:'you practise and become noticeably better',T:'watch out for what keeps you stuck'}};
+function forecast(r,i){
+ const q=String(r.q).split('\n')[0],low=q.toLowerCase(),lg=['th','nl','en'][i];
+ const year=(low.match(/20\d\d|25\d\d/)||[])[0];
+ const period=year?['ปี '+year,year,year][i]:/ปีหน้า|next year|volgend jaar/.test(low)?['ปีหน้า','volgend jaar','next year'][i]:/ปีนี้|this year|dit jaar/.test(low)?['ปีนี้','dit jaar','this year'][i]:/เดือนหน้า|next month|volgende maand/.test(low)?['เดือนหน้า','volgende maand','next month'][i]:['ช่วงต่อจากนี้','de komende tijd','the time ahead'][i];
+ const hit=TOPICS.findIndex(x=>x[0].test(low)),subject=hit>=0?SUBJECT[hit][i]:'';
+ const e=r.cards.map(c=>PHASE[lg][c.r?REV[ENERGY[c.i]]:ENERGY[c.i]]),n=r.cards.reduce((s,c)=>s+score(c),0),k=n>0?0:n<0?1:2;
+ const head=[`${subject?subject+'ของคุณใน':''}${period}: `,`${subject?subject+' in ':''}${period}: `,`${subject?subject+' in ':''}${period}: `][i];
+ const body=r.cards.length==3?[`ช่วงแรก${e[0]} ช่วงกลาง${e[1]} และช่วงท้าย${e[2]}`,`Eerst geldt dat ${e[0]}. Halverwege: ${e[1]}. Later: ${e[2]}.`,`Early on, ${e[0]}. Midway, ${e[1]}. Later, ${e[2]}.`][i]:e[0]+(i?'.':'');
+ const all=[['โดยรวมเป็นช่วงที่ดี กล้าคว้าโอกาสได้เลย','โดยรวมท้าทายอยู่บ้าง ค่อย ๆ ไปและเตรียมตัวไว้','โดยรวมมีทั้งขึ้นและลง สิ่งที่คุณเลือกจะสำคัญมาก'],['Alles bij elkaar een goede periode, dus grijp je kansen.','Alles bij elkaar best uitdagend; ga rustig en bereid je voor.','Alles bij elkaar ups en downs; jouw keuzes tellen.'],['Overall it’s a good stretch, so take your chances.','Overall it’s a challenging one, so go steadily and be prepared.','Overall there are ups and downs, and your choices count.']][i][k];
+ return head.charAt(0).toUpperCase()+head.slice(1)+body+' '+all;
+}
 // answers what / why / how / who / when questions from the card's energy
 const WHAT={th:{N:'อยากเริ่มอะไรใหม่ ๆ แต่ยังไม่ได้เริ่ม',G:'สิ่งที่คุณอยากให้เติบโตแต่ยังช้าไป',S:'ความคาดหวังเรื่องความสำเร็จและการยอมรับ',L:'ความสัมพันธ์และการอยากมีคนเข้าใจ',B:'การต้องเลือกหรือจัดสมดุลหลายอย่าง',W:'การรอคอยและความรู้สึกว่าทุกอย่างหยุดนิ่ง',M:'ความเปลี่ยนแปลงและจังหวะชีวิตที่ไม่แน่นอน',C:'การแข่งขันหรือความขัดแย้งกับคนรอบตัว',H:'ความกังวลหรือเรื่องหนักใจที่ค้างอยู่',E:'สิ่งเดิม ๆ ที่ถึงเวลาปล่อยแล้ว',K:'งานหรือกิจวัตรซ้ำ ๆ ที่ต้องใช้วินัย',T:'สิ่งที่ติดอยู่จนรู้สึกออกไม่ได้'},
 nl:{N:'iets nieuws willen beginnen dat nog niet gestart is',G:'iets dat je wilt laten groeien maar traag gaat',S:'verwachtingen over succes en erkenning',L:'relaties en begrepen willen worden',B:'moeten kiezen of veel tegelijk in balans houden',W:'wachten en het gevoel dat alles stilstaat',M:'veranderingen en een onvoorspelbaar ritme',C:'competitie of wrijving met mensen om je heen',H:'zorgen of iets zwaars dat blijft hangen',E:'iets ouds dat je mag loslaten',K:'herhalend werk dat discipline vraagt',T:'iets waarin je je vast voelt zitten'},
@@ -696,8 +719,9 @@ function quick(r){
  ][type][i][k]:'';
  const c=r.ab?r.cards[r.cards.map(score).indexOf(n)]:r.cards[r.cards.length-1];
  const why=['ไพ่ที่ชี้ทางคือ '+cardName(c.i)+(c.r?t(' (reversed)'):'')+' ('+meaning(c)+')','De doorslaggevende kaart is '+cardName(c.i)+(c.r?t(' (reversed)'):'')+' ('+meaning(c)+').','The card pointing the way is '+cardName(c.i)+(c.r?t(' (reversed)'):'')+' ('+meaning(c)+').'][i];
+ if(isForecast(r)){lines.push(L[2]+': '+forecast(r,i));return lines.join('\n')}
  const direct=r.yn||r.ab?'':(r.q.startsWith('A general reading')?'':ask(r.q,r.cards[r.cards.length-1],i))||answer(r,i,k);
- lines.push(L[2]+': '+[head,w?w+(i?':':''):'',direct,main,direct?'':say,why].filter(Boolean).join(' '));
+ lines.push(L[2]+': '+[head,w?w+(i?':':''):'',direct,direct&&!found.length?'':main,direct?'':say,why].filter(Boolean).join(' '));
  return lines.join('\n');
 }
 async function storeReading(r){
@@ -812,6 +836,11 @@ function themed(r){
   const subj=hits.length?hits.map(j=>SUBJECT[j][i]).join([' และ',' en ',' and '][i]):['เรื่องนี้','dit','this'][i];
   const general=r.q.startsWith('A general reading'),risky=sensitive(r.q),lines=[];
   if(!general)lines.push(['คุณถามว่า','Je vraag','You asked'][i]+': “'+String(t(view(r).q)).split('\n')[0]+'”');
+  if(isForecast(r)){
+   lines.push(['คำตอบ','Antwoord','Answer'][i]+': '+forecast(r,i));
+   const a=el('article'),p=el('p','','q');rich(p,lines.join('\n'));
+   a.append(el('h2',['สรุปรวมทั้ง 3 ใบ','De 3 kaarten samen','All 3 cards together'][i]),p);box.append(a);return box;
+  }
   const direct=(general?'':ask(r.q,r.cards[2],i))||answer(r,i,k);
   if(direct)lines.push(['คำตอบ','Antwoord','Answer'][i]+': '+direct);
   lines.push([`ที่ผ่านมา ${subj}ของคุณเกี่ยวกับ “${m[0]}” ตอนนี้กำลังเจอ “${m[1]}” และต่อไปจะไปทาง “${m[2]}”`,`Rond ${subj} speelde eerst “${m[0]}”, nu draait het om “${m[1]}” en straks om “${m[2]}”.`,`With ${subj}, it began with “${m[0]}”, it’s now about “${m[1]}”, and next comes “${m[2]}”.`][i]);
@@ -995,4 +1024,4 @@ mute.onclick=()=>{quiet=!quiet;if(quiet)shuffleClip.pause();try{localStorage.set
 $('#open').onclick=()=>{const c=$('#cover');if(c.classList.contains('lift'))return;c.classList.add('lift');setTimeout(()=>{c.classList.add('opening');sparks($('#open'),45);$('main').inert=false;setTimeout(()=>c.remove(),1800)},950)};
 
 for(const at of ['main','#cover']){const c=document.createElement('small');c.className='copy';c.textContent='© 2026 Paeng. All rights reserved.';document.querySelector(at)?.append(c)}
-</script><script>document.querySelectorAll('.copy').forEach(e=>e.textContent+=' · v8')</script></body></html>
+</script><script>document.querySelectorAll('.copy').forEach(e=>e.textContent+=' · v9')</script></body></html>

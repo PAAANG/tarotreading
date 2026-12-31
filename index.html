@@ -619,6 +619,26 @@ const TOPICS=[
   ['Je project heeft de wind mee; laat mensen het proberen.','Je project heeft nog werk nodig; vraag echte gebruikers om feedback.','Je project heeft potentie, maar vraagt nog promotie en bijschaven.'],
   ['Your project has momentum, so let people try it.','Your project still needs work; ask real users what they think.','Your project has potential, but needs more promoting and polishing.']]];
 const SUBJECT=[['ภาษา','de taal','the language'],['การเรียน','je studie','your studies'],['การสมัครงาน','je sollicitatie','your job hunt'],['ความรัก','de liefde','love'],['คนใกล้ตัว','je naasten','your people'],['งาน','je werk','work'],['บ้านหรือการย้าย','wonen','your home'],['การเดินทาง','je reis','your trip'],['การเงิน','geld','money'],['โปรเจกต์','je project','your project']];
+// answers what / why / how / who / when questions from the card's energy
+const WHAT={th:{N:'อยากเริ่มอะไรใหม่ ๆ แต่ยังไม่ได้เริ่ม',G:'สิ่งที่คุณอยากให้เติบโตแต่ยังช้าไป',S:'ความคาดหวังเรื่องความสำเร็จและการยอมรับ',L:'ความสัมพันธ์และการอยากมีคนเข้าใจ',B:'การต้องเลือกหรือจัดสมดุลหลายอย่าง',W:'การรอคอยและความรู้สึกว่าทุกอย่างหยุดนิ่ง',M:'ความเปลี่ยนแปลงและจังหวะชีวิตที่ไม่แน่นอน',C:'การแข่งขันหรือความขัดแย้งกับคนรอบตัว',H:'ความกังวลหรือเรื่องหนักใจที่ค้างอยู่',E:'สิ่งเดิม ๆ ที่ถึงเวลาปล่อยแล้ว',K:'งานหรือกิจวัตรซ้ำ ๆ ที่ต้องใช้วินัย',T:'สิ่งที่ติดอยู่จนรู้สึกออกไม่ได้'},
+nl:{N:'iets nieuws willen beginnen dat nog niet gestart is',G:'iets dat je wilt laten groeien maar traag gaat',S:'verwachtingen over succes en erkenning',L:'relaties en begrepen willen worden',B:'moeten kiezen of veel tegelijk in balans houden',W:'wachten en het gevoel dat alles stilstaat',M:'veranderingen en een onvoorspelbaar ritme',C:'competitie of wrijving met mensen om je heen',H:'zorgen of iets zwaars dat blijft hangen',E:'iets ouds dat je mag loslaten',K:'herhalend werk dat discipline vraagt',T:'iets waarin je je vast voelt zitten'},
+en:{N:'wanting to start something new that hasn’t begun yet',G:'something you want to grow that is moving slowly',S:'hopes about success and recognition',L:'relationships and wanting to be understood',B:'having to choose or juggle too many things',W:'waiting, and feeling that everything has stalled',M:'change and a rhythm you can’t predict',C:'competition or friction with people around you',H:'a worry or heavy feeling that hasn’t cleared',E:'something old that is ready to be let go',K:'repetitive work that takes discipline',T:'something you feel stuck in'}};
+const HOWTO={th:{N:'ลองเริ่มสิ่งใหม่เล็ก ๆ สักอย่าง',G:'ดูแลสิ่งที่ทำอยู่ต่อไป ทีละนิด',S:'กล้าแสดงสิ่งที่คุณทำได้',L:'คุยกับคนที่คุณไว้ใจ',B:'เลือกเรื่องสำคัญที่สุดก่อนหนึ่งเรื่อง',W:'พักและให้เวลาตัวเองคิด',M:'ขยับตัว เปลี่ยนบรรยากาศ แล้วตามจังหวะไป',C:'ตั้งสติ ไม่ต้องชนทุกเรื่อง',H:'ขอความช่วยเหลือ อย่าแบกคนเดียว',E:'ปล่อยสิ่งที่ไม่เวิร์กออกไป',K:'ฝึกสม่ำเสมอ ทำให้เป็นกิจวัตร',T:'สังเกตว่าอะไรรั้งคุณไว้ แล้วลดมันลง'},
+nl:{N:'begin klein met iets nieuws',G:'blijf zorgen voor wat je al doet',S:'laat zien wat je kunt',L:'praat met iemand die je vertrouwt',B:'kies eerst het belangrijkste',W:'rust en geef jezelf denktijd',M:'kom in beweging en verander van omgeving',C:'blijf rustig en ga niet overal tegenin',H:'vraag hulp en draag het niet alleen',E:'laat los wat niet werkt',K:'oefen regelmatig en maak er een routine van',T:'kijk wat je tegenhoudt en maak dat kleiner'},
+en:{N:'start something new in a small way',G:'keep looking after what you’ve started',S:'let people see what you can do',L:'talk to someone you trust',B:'pick the one thing that matters most',W:'rest and give yourself time to think',M:'get moving and change your surroundings',C:'stay calm and don’t fight every battle',H:'ask for help instead of carrying it alone',E:'let go of what isn’t working',K:'practise steadily and make it a routine',T:'notice what holds you back and reduce it'}};
+function ask(q,c,i){
+ q=String(q).split('\n')[0].trim().replace(/[?？!.\s]+$/,'');
+ if(!q||sensitive(q))return '';
+ const low=q.toLowerCase(),lg=['th','nl','en'][i],e=c.r?REV[ENERGY[c.i]]:ENERGY[c.i];
+ if(/จะเป็นยังไง|เป็นอย่างไร|^how (is|will|are)\b|what will .* be like|^hoe (wordt|is|gaat)/.test(low))return '';
+ const suit=c.i<22?4:Math.floor((c.i-22)/14);
+ if(/ใคร|^who\b|^wie\b/.test(low))return [['คนที่มีพลัง กล้าคิดกล้าทำ','คนใกล้ชิดที่อ่อนโยนและใส่ใจ','คนที่คิดเฉียบ พูดตรง','คนที่พึ่งพาได้ ติดดิน','คนที่มีอิทธิพลกับคุณมาก'],['iemand met veel energie en lef','iemand dichtbij die zacht en zorgzaam is','iemand die scherp denkt en direct is','iemand die nuchter en betrouwbaar is','iemand met veel invloed op jou'],['someone energetic and bold','someone close who is gentle and caring','someone sharp and direct','someone practical and reliable','someone who has a big influence on you']][i][suit];
+ if(/เมื่อไหร่|เมื่อไร|ตอนไหน|^when\b|^wanneer\b/.test(low))return [['อีกไม่นาน ภายในไม่กี่สัปดาห์','ค่อย ๆ มาในช่วงหลายสัปดาห์','มาค่อนข้างเร็ว แต่อาจมีสะดุด','ต้องใช้เวลาเป็นเดือน','เมื่อคุณพร้อมและถึงจังหวะของมัน'],['binnenkort, binnen een paar weken','geleidelijk, over enkele weken','vrij snel, maar met een hobbel','dit kost maanden','als je er klaar voor bent'],['soon, within a few weeks','gradually, over several weeks','fairly quickly, with a bump or two','it will take months','when you’re ready and the timing is right']][i][suit];
+ if(/ทำไม|เพราะอะไร|^why\b|^waarom\b/.test(low))return ['สาเหตุน่าจะมาจาก','Het komt waarschijnlijk door ','It’s likely because of '][i]+WHAT[lg][e];
+ if(/ยังไง|อย่างไร|^how\b|^hoe\b|^what (can|should) i|^wat (kan|moet)/.test(low))return ['ลองแบบนี้: ','Probeer dit: ','Try this: '][i]+HOWTO[lg][e];
+ if(/อะไร|อันไหน|^what\b|^which\b|^wat\b|^welke\b/.test(low))return ['คำตอบน่าจะเป็นเรื่อง','Het gaat waarschijnlijk om ','It’s most likely about '][i]+WHAT[lg][e];
+ return '';
+}
 // answers the question in the person's own words
 function answer(r,i,k){
  const q=String(t(view(r).q)).split('\n')[0].trim().replace(/[?？!.\s]+$/,'');
@@ -676,7 +696,7 @@ function quick(r){
  ][type][i][k]:'';
  const c=r.ab?r.cards[r.cards.map(score).indexOf(n)]:r.cards[r.cards.length-1];
  const why=['ไพ่ที่ชี้ทางคือ '+cardName(c.i)+(c.r?t(' (reversed)'):'')+' ('+meaning(c)+')','De doorslaggevende kaart is '+cardName(c.i)+(c.r?t(' (reversed)'):'')+' ('+meaning(c)+').','The card pointing the way is '+cardName(c.i)+(c.r?t(' (reversed)'):'')+' ('+meaning(c)+').'][i];
- const direct=r.yn||r.ab?'':answer(r,i,k);
+ const direct=r.yn||r.ab?'':(r.q.startsWith('A general reading')?'':ask(r.q,r.cards[r.cards.length-1],i))||answer(r,i,k);
  lines.push(L[2]+': '+[head,w?w+(i?':':''):'',direct,main,direct?'':say,why].filter(Boolean).join(' '));
  return lines.join('\n');
 }
@@ -695,11 +715,20 @@ function support(r,box){
   const lines=[];
   if(s.q)lines.push(w('ถามต่อ','Je vervolgvraag','Your follow-up')+': '+s.q);
   lines.push(w('ไพ่บอกว่า','De steunkaart zegt','The support card says')+': '+meaning(s));
-  if(!risky)lines.push(w('คำแนะนำ','Mijn mening','My take')+': '+(v>0?w('ไปต่อได้เลย มีแรงหนุนอยู่','Ga ervoor, je hebt wind mee.','Go on, you have some support here.'):v<0?w('ช้าลงหน่อย ระวังจุดนี้ไว้','Doe het rustig aan en let hierop.','Slow down and watch out for this.'):w('ยังเปิดอยู่ ดูสถานการณ์ไปก่อน','Het ligt nog open, kijk het even aan.','It’s still open, so watch how things go.')));
+  if(!risky){
+   const li={th:0,nl:1,en:2}[lang]??2,k=v>0?0:v<0?1:2,own=s.q||(r.q.startsWith('A general reading')?'':r.q),low=String(own).toLowerCase();
+   let direct=ask(own,s,li);
+   if(!direct&&own)direct=answer({q:own,tr:s.q?{}:r.tr,cards:[s]},li,k);
+   const topic=TOPICS.find(x=>x[0].test(low))||TOPICS.find(x=>x[0].test(String(r.q).toLowerCase()));
+   if(direct)lines.push(w('คำตอบ','Antwoord','Answer')+': '+direct);
+   if(topic)lines.push(w('คำแนะนำ','Mijn mening','My take')+': '+topic[li+1][k]);
+   else if(!direct)lines.push(w('คำแนะนำ','Mijn mening','My take')+': '+(v>0?w('ไปต่อได้เลย มีแรงหนุนอยู่','Ga ervoor, je hebt wind mee.','Go on, you have some support here.'):v<0?w('ช้าลงหน่อย ระวังจุดนี้ไว้','Doe het rustig aan en let hierop.','Slow down and watch out for this.'):w('ยังเปิดอยู่ ดูสถานการณ์ไปก่อน','Het ligt nog open, kijk het even aan.','It’s still open, so watch how things go.')));
+  }
   const fresh=s.note&&s.lang==lang;
   rich(p,fresh?s.note:lines.join('\n'));
   a.append(el('h3',w('ไพ่เสริม','Steunkaart','Support card')),pic,el('h2',cardName(s.i)+(s.r?t(' (reversed)'):'')),p);
   box.append(a);
+  pic.querySelector('svg').classList.add('shown');
   if(!fresh)sampling.then(sample=>{
    if(!sample)return;
    const b=el('button',t('Explain in easy words'),'go');a.append(b);
@@ -783,7 +812,7 @@ function themed(r){
   const subj=hits.length?hits.map(j=>SUBJECT[j][i]).join([' และ',' en ',' and '][i]):['เรื่องนี้','dit','this'][i];
   const general=r.q.startsWith('A general reading'),risky=sensitive(r.q),lines=[];
   if(!general)lines.push(['คุณถามว่า','Je vraag','You asked'][i]+': “'+String(t(view(r).q)).split('\n')[0]+'”');
-  const direct=answer(r,i,k);
+  const direct=(general?'':ask(r.q,r.cards[2],i))||answer(r,i,k);
   if(direct)lines.push(['คำตอบ','Antwoord','Answer'][i]+': '+direct);
   lines.push([`ที่ผ่านมา ${subj}ของคุณเกี่ยวกับ “${m[0]}” ตอนนี้กำลังเจอ “${m[1]}” และต่อไปจะไปทาง “${m[2]}”`,`Rond ${subj} speelde eerst “${m[0]}”, nu draait het om “${m[1]}” en straks om “${m[2]}”.`,`With ${subj}, it began with “${m[0]}”, it’s now about “${m[1]}”, and next comes “${m[2]}”.`][i]);
   if(!risky){
@@ -966,4 +995,4 @@ mute.onclick=()=>{quiet=!quiet;if(quiet)shuffleClip.pause();try{localStorage.set
 $('#open').onclick=()=>{const c=$('#cover');if(c.classList.contains('lift'))return;c.classList.add('lift');setTimeout(()=>{c.classList.add('opening');sparks($('#open'),45);$('main').inert=false;setTimeout(()=>c.remove(),1800)},950)};
 
 for(const at of ['main','#cover']){const c=document.createElement('small');c.className='copy';c.textContent='© 2026 Paeng. All rights reserved.';document.querySelector(at)?.append(c)}
-</script><script>document.querySelectorAll('.copy').forEach(e=>e.textContent+=' · v7')</script></body></html>
+</script><script>document.querySelectorAll('.copy').forEach(e=>e.textContent+=' · v8')</script></body></html>

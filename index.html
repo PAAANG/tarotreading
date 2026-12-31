@@ -523,7 +523,7 @@ async function resultImage(r){
   x+=cw+gap;
  });
  g.textAlign='center';g.fillStyle='#4a2c1a';g.font='22px system-ui,sans-serif';g.fillText('© 2026 Paeng. All rights reserved.',W/2,H-138);
- return new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('no image')),'image/png'));
+ return new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('no image')),'image/jpeg',.9));
 }
 async function showPicture(name,data,d){
  const w=(th,nl,en)=>({th,nl,en})[lang]||en;
@@ -535,8 +535,8 @@ async function showPicture(name,data,d){
  const tip=el('p',w('หรือกดค้างที่รูป แล้วเลือกบันทึกรูป','Of houd de foto ingedrukt en kies bewaren.','Or press and hold the photo, then choose save.'));
  tip.style.cssText='color:#f3e3c2;text-align:center;margin:0';
  save.onclick=async()=>{
-  const file=new File([data],name,{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}}
+  const file=new File([data],name,{type:'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){if(e.name!='AbortError')tip.textContent=w('แชร์ไม่ได้ ลองกดค้างที่รูป','Delen lukt niet; houd de foto ingedrukt.','Sharing failed; press and hold the photo.')+' ('+e.name+')'}}
   else d.save({filename:name,data});
  };
  close.onclick=()=>o.remove();
@@ -547,18 +547,12 @@ function downloadButton(r,box){
  wrap.hidden=true;wrap.append(b,msg);box.append(wrap);
  downloading.then(d=>{if(!d)return;wrap.hidden=false;
   b.onclick=async()=>{b.disabled=true;msg.textContent=t('Preparing your picture…');
-   try{const name='my-tarot-'+r.t+'.png',data=await resultImage(r);if(window.claude)await d.save({filename:name,data});else await showPicture(name,data,d);msg.textContent=''}
+   try{const name='my-tarot-'+r.t+'.jpg',data=await resultImage(r);if(window.claude)await d.save({filename:name,data});else await showPicture(name,data,d);msg.textContent=''}
    catch(e){msg.textContent=t('The picture wasn’t saved. Tap the button to try again.')}
    b.disabled=false};
  });
 }
-function quick(r){
- const i={th:0,nl:1,en:2}[lang]??2,q=String(t(view(r).q)).split('\n')[0],low=String(r.q).split('\n')[0].toLowerCase();
- const L=[['คำถาม','ตอนนี้','สรุป'],['Je vraag','Nu','Conclusie'],['Your question','Right now','Conclusion']][i];
- const lines=[L[0]+': '+q,...r.cards.map((c,k)=>labelsOf(r)[k]+': '+cardName(c.i)+(c.r?t(' (reversed)'):'')+' = '+meaning(c))];
- if(sensitive(r.q))return lines.join('\n');
- // each topic: key words, then [good, hard, mixed] in Thai, Dutch, English
- const TOPICS=[
+const TOPICS=[
  [/dutch|language|speaking|b1|a2|inburger|knm|nederlands|\btaal|ภาษา|ดัตช์/,
   ['เรื่องภาษา: สิ่งที่ฝึกมาเริ่มเห็นผล กล้าพูดออกไปได้เลย','เรื่องภาษา: ยังมีจุดที่ติดอยู่ ฝึกตรงที่อ่อนที่สุดก่อน','เรื่องภาษา: ไปต่อได้ แต่ต้องฝึกสม่ำเสมอกว่านี้'],
   ['Met de taal begint je oefening vruchten af te werpen, dus durf te praten.','Met de taal zit je nog ergens vast; oefen eerst je zwakste punt.','Met de taal ga je vooruit, als je regelmatig blijft oefenen.'],
@@ -599,6 +593,43 @@ function quick(r){
   ['เรื่องโปรเจกต์ของคุณ: มีแววไปได้ดี ปล่อยให้คนลองใช้ได้เลย','เรื่องโปรเจกต์ของคุณ: ยังต้องปรับ ลองถามความเห็นคนใช้จริง','เรื่องโปรเจกต์ของคุณ: มีศักยภาพ แต่ต้องโปรโมตและปรับต่อ'],
   ['Je project heeft de wind mee; laat mensen het proberen.','Je project heeft nog werk nodig; vraag echte gebruikers om feedback.','Je project heeft potentie, maar vraagt nog promotie en bijschaven.'],
   ['Your project has momentum, so let people try it.','Your project still needs work; ask real users what they think.','Your project has potential, but needs more promoting and polishing.']]];
+const SUBJECT=[['ภาษา','de taal','the language'],['การเรียน','je studie','your studies'],['การสมัครงาน','je sollicitatie','your job hunt'],['ความรัก','de liefde','love'],['คนใกล้ตัว','je naasten','your people'],['งาน','je werk','work'],['บ้านหรือการย้าย','wonen','your home'],['การเดินทาง','je reis','your trip'],['การเงิน','geld','money'],['โปรเจกต์','je project','your project']];
+// answers the question in the person's own words
+function answer(r,i,k){
+ const q=String(t(view(r).q)).split('\n')[0].trim().replace(/[?？!.\s]+$/,'');
+ if(!q||r.q.startsWith('A general reading')||sensitive(r.q))return '';
+ const you=x=>x.replace(/\bmyself\b/gi,'yourself').replace(/\bmy\b/gi,'your').replace(/\bme\b/gi,'you').replace(/\bI\b/g,'you').replace(/\bmijn\b/gi,'je').replace(/\bmij\b/gi,'jou');
+ let m;
+ if(i==2){
+  if(/ or /i.test(q))return '';
+  if(m=q.match(/^will i (.+)/i))return ['Yes, it looks like you will '+you(m[1])+'.','Probably not yet: you may not '+you(m[1])+' this time.','You could '+you(m[1])+', but it isn’t settled yet.'][k];
+  if(m=q.match(/^should i (.+)/i))return ['Yes, go ahead and '+you(m[1])+'.','I’d wait before you '+you(m[1])+'.','Take a small first step before you '+you(m[1])+'.'][k];
+  if(m=q.match(/^can i (.+)/i))return ['Yes, you can '+you(m[1])+'.','It’s hard to '+you(m[1])+' right now.','You can '+you(m[1])+' if you put in extra effort.'][k];
+ }
+ if(i==1){
+  if(/ of /i.test(q))return '';
+  if(m=q.match(/^(?:ga|zal|word) ik (.+)/i))return ['Ja, het ziet ernaar uit dat het lukt: '+you(m[1])+'.','Waarschijnlijk nog niet: '+you(m[1])+'.','Het kan nog beide kanten op: '+you(m[1])+'.'][k];
+  if(m=q.match(/^(?:moet|zou) ik (.+)/i))return ['Ja, ik zou het doen: '+you(m[1])+'.','Wacht nog even met '+you(m[1])+'.','Zet eerst een kleine stap richting '+you(m[1])+'.'][k];
+  if(m=q.match(/^kan ik (.+)/i))return ['Ja, dat kan: '+you(m[1])+'.','Dat is nu lastig: '+you(m[1])+'.','Dat kan als je extra moeite doet: '+you(m[1])+'.'][k];
+ }
+ if(i==0){
+  if(/หรือ(?!เปล่า|ไม่|ยัง)/.test(q))return '';
+  const yesNo=/(ดีไหม|ดีมั้ย|ได้ไหม|ได้มั้ย|ไหม|มั้ย|หรือเปล่า|รึเปล่า|หรือไม่|หรือยัง)(คะ|ครับ)?$/;
+  if(yesNo.test(q)){
+   const core=q.replace(yesNo,'').replace(/^(แล้ว)?(เรา|ฉัน|ผม|หนู)\s*/,'').trim(),should=/^ควร|ดีไหม|ดีมั้ย/.test(q.replace(/^(เรา|ฉัน|ผม|หนู)\s*/,''));
+   const c=core.replace(/^(ควร|จะ)\s*/,'');
+   return (should?['ควร'+c+'ได้เลย','ยังไม่ควร'+c+'ตอนนี้','เรื่อง “'+c+'” ลองก้าวเล็ก ๆ ก่อน']:['เรื่อง “'+c+'” คำตอบโน้มไปทาง “ใช่” มีโอกาสสูง','เรื่อง “'+c+'” ตอนนี้ยังไม่ใช่ ต้องรออีกหน่อย','เรื่อง “'+c+'” ยังครึ่ง ๆ อยู่ที่คุณจะลงแรงแค่ไหน'])[k];
+  }
+ }
+ return [['สำหรับ “'+q+'” แนวโน้มออกมาดี','สำหรับ “'+q+'” อาจยังติดขัดอยู่','สำหรับ “'+q+'” ยังออกได้หลายทาง'],['Bij “'+q+'” ziet het er goed uit.','Bij “'+q+'” loopt het nu nog stroef.','Bij “'+q+'” ligt het nog open.'],['On “'+q+'”: things look promising.','On “'+q+'”: expect some friction for now.','On “'+q+'”: it’s still open.']][i][k];
+}
+function quick(r){
+ const i={th:0,nl:1,en:2}[lang]??2,q=String(t(view(r).q)).split('\n')[0],low=String(r.q).split('\n')[0].toLowerCase();
+ const L=[['คำถาม','ตอนนี้','สรุป'],['Je vraag','Nu','Conclusie'],['Your question','Right now','Conclusion']][i];
+ const lines=[L[0]+': '+q,...r.cards.map((c,k)=>labelsOf(r)[k]+': '+cardName(c.i)+(c.r?t(' (reversed)'):'')+' = '+meaning(c))];
+ if(sensitive(r.q))return lines.join('\n');
+ // each topic: key words, then [good, hard, mixed] in Thai, Dutch, English
+
  const n=r.ab?Math.max(...r.cards.map(score)):r.cards.reduce((s,c)=>s+score(c),0),k=n>0?0:n<0?1:2;
  const hay=[low,...(r.ab||[])].join(' ').toLowerCase();
  let found=TOPICS.filter(x=>x[0].test(low));if(!found.length)found=TOPICS.filter(x=>x[0].test(hay));
@@ -620,7 +651,8 @@ function quick(r){
  ][type][i][k]:'';
  const c=r.ab?r.cards[r.cards.map(score).indexOf(n)]:r.cards[r.cards.length-1];
  const why=['ไพ่ที่ชี้ทางคือ '+cardName(c.i)+(c.r?t(' (reversed)'):'')+' ('+meaning(c)+')','De doorslaggevende kaart is '+cardName(c.i)+(c.r?t(' (reversed)'):'')+' ('+meaning(c)+').','The card pointing the way is '+cardName(c.i)+(c.r?t(' (reversed)'):'')+' ('+meaning(c)+').'][i];
- lines.push(L[2]+': '+[head,w?w+(i?':':''):'',main,say,why].filter(Boolean).join(' '));
+ const direct=r.yn||r.ab?'':answer(r,i,k);
+ lines.push(L[2]+': '+[head,w?w+(i?':':''):'',direct,main,direct?'':say,why].filter(Boolean).join(' '));
  return lines.join('\n');
 }
 async function storeReading(r){
@@ -721,11 +753,20 @@ function themed(r){
   rich(p,THEMES.map((n,j)=>n[i]+': '+T[e][j]).join('\n'));
   a.append(el('p',meaning(c)),p);box.append(a)});
  if(r.cards.length==3&&!r.ab){
-  const [m0,m1,m2]=r.cards.map(c=>'“'+meaning(c).replace(/\s*[:：]\s*/,' ')+'”'),v=r.cards.map(score),n=v[0]+v[1]+v[2],k=n>0?0:n<0?1:2,d=v[2]>v[0]?0:v[2]<v[0]?1:2;
-  const lines=[[`เริ่มจาก ${m0} ตอนนี้เป็นเรื่อง ${m1} และกำลังไปสู่ ${m2}`,`Het begon met ${m0}, nu draait het om ${m1} en het gaat richting ${m2}.`,`It started with ${m0}, now it’s about ${m1}, and it’s heading towards ${m2}.`][i]+' '+
-   [['ทิศทางกำลังดีขึ้นกว่าเดิม','ช่วงต่อไปต้องระวังมากขึ้น','พลังค่อนข้างคงที่'],['Het wordt beter dan het was.','De komende stap vraagt meer zorg.','De energie blijft vrij stabiel.'],['Things are moving in a better direction.','The next step needs more care.','The energy stays fairly steady.']][i][d]];
-  if(!sensitive(r.q))lines.push(['ผลที่น่าจะเป็น','Meest waarschijnlijke uitkomst','Most likely outcome'][i]+': '+
-   [['น่าจะออกมาดี ถ้าคุณลงมือต่อเนื่อง','น่าจะยังติดขัดหรือช้ากว่าที่หวัง ควรปรับแผนก่อน','ยังออกได้ทั้งสองทาง สิ่งที่คุณทำต่อจากนี้จะเป็นตัวตัดสิน'],['Het loopt waarschijnlijk goed af als je doorzet.','Het gaat waarschijnlijk stroever of trager dan je hoopt, dus pas je plan aan.','Het kan beide kanten op; wat je nu doet geeft de doorslag.'],['It will likely turn out well if you keep at it.','It will likely be slower or harder than you hope, so adjust your plan first.','It could go either way, and what you do next will decide it.']][i][k]);
+  const m=r.cards.map(c=>meaning(c).replace(/\s*[:：]\s*/,' – ')),v=r.cards.map(score),n=v[0]+v[1]+v[2],k=n>0?0:n<0?1:2,d=v[2]>v[0]?0:v[2]<v[0]?1:2;
+  const low=String(r.q).split('\n')[0].toLowerCase(),hits=TOPICS.map((x,j)=>x[0].test(low)?j:-1).filter((j,_,all)=>j>=0&&!(j==5&&all.includes(2))).slice(0,2);
+  const subj=hits.length?hits.map(j=>SUBJECT[j][i]).join([' และ',' en ',' and '][i]):['เรื่องนี้','dit','this'][i];
+  const general=r.q.startsWith('A general reading'),risky=sensitive(r.q),lines=[];
+  if(!general)lines.push(['คุณถามว่า','Je vraag','You asked'][i]+': “'+String(t(view(r).q)).split('\n')[0]+'”');
+  const direct=answer(r,i,k);
+  if(direct)lines.push(['คำตอบ','Antwoord','Answer'][i]+': '+direct);
+  lines.push([`ที่ผ่านมา ${subj}ของคุณเกี่ยวกับ “${m[0]}” ตอนนี้กำลังเจอ “${m[1]}” และต่อไปจะไปทาง “${m[2]}”`,`Rond ${subj} speelde eerst “${m[0]}”, nu draait het om “${m[1]}” en straks om “${m[2]}”.`,`With ${subj}, it began with “${m[0]}”, it’s now about “${m[1]}”, and next comes “${m[2]}”.`][i]);
+  if(!risky){
+   hits.forEach(j=>lines.push(TOPICS[j][i+1][k]));
+   lines.push(['ผลที่น่าจะเป็น','Meest waarschijnlijke uitkomst','Most likely outcome'][i]+': '+
+    [[`${subj}น่าจะออกมาดี เพราะกำลังไปสู่ “${m[2]}”`,`${subj}น่าจะยังช้าหรือติดขัด ระวังเรื่อง “${m[2]}” และปรับแผนก่อน`,`${subj}ยังออกได้ทั้งสองทาง เรื่อง “${m[2]}” จะเป็นตัวตัดสิน`],[`Het loopt rond ${subj} waarschijnlijk goed af, met “${m[2]}” in het vooruitzicht.`,`Rond ${subj} gaat het waarschijnlijk trager dan je hoopt; let op “${m[2]}”.`,`Rond ${subj} kan het beide kanten op; “${m[2]}” geeft de doorslag.`],[`Things with ${subj} will likely turn out well, heading towards “${m[2]}”.`,`Things with ${subj} will likely be slower than you hope, so watch for “${m[2]}”.`,`Things with ${subj} could go either way, and “${m[2]}” will decide it.`]][i][k]+
+    (i?' ':' ')+[['ทิศทางดีขึ้นกว่าเดิม','ช่วงต่อไปต้องระวังมากขึ้น','พลังค่อนข้างคงที่'],['Het wordt beter dan het was.','De komende stap vraagt meer zorg.','De energie blijft vrij stabiel.'],['It’s improving from where it started.','The next step needs more care.','The energy stays fairly steady.']][i][d]);
+  }
   const a=el('article'),p=el('p','','q');rich(p,lines.join('\n'));
   a.append(el('h2',['สรุปรวมทั้ง 3 ใบ','De 3 kaarten samen','All 3 cards together'][i]),p);box.append(a);
  }

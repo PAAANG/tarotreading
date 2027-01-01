@@ -310,7 +310,7 @@ body main>.copy{bottom:calc(var(--w,100vw)*.127);color:#4a2c1a}
  body main .scroll .row:not(.langs){max-width:400px;margin-inline:auto!important;margin-top:14px;justify-content:center}
  .copy{font-size:12px!important}
 }
-#how,#ai{margin:12px 0 8px;font-size:.95rem}#how ol,#how ul{padding-left:1.3em;margin:8px 0 16px}#how li{margin:6px 0}#how h3{text-align:left}#how summary,#ai summary{cursor:pointer;text-align:center;padding:8px}#ai a{color:inherit}
+#how,#ai{margin:12px 0 8px;font-size:.95rem}#how ol,#how ul{padding-left:1.3em;margin:8px 0 16px}#how li{margin:6px 0}#how h3{text-align:left}#how summary,#ai summary{cursor:pointer;text-align:center;padding:8px}#ai a{color:inherit}#ai .tr{display:flex;gap:10px;align-items:flex-start;margin:12px 0}#ai .tr input{flex:none;width:20px;height:20px;margin:4px 0 0;accent-color:#6e2a23}
 </style></head><body>
 <div id="cover"><button id="open"><span>My Tarot</span></button></div>
 <main inert>
@@ -395,7 +395,8 @@ const D={
 'Reading the cards…':['สักครู่นะ กำลังดูให้…','Momentje, ik kijk even…','Hang on, having a look…'],
 'AI settings':['ตั้งค่า AI (ไม่บังคับ)','AI-instellingen (optioneel)','AI settings (optional)'],
 'ai about':['แอปนี้ใช้ได้ฟรีโดยไม่ต้องมี key ถ้าอยากให้ AI ช่วยตีความไพ่ตามคำถามของคุณ ใส่ API key ของ Anthropic ได้ คุณจ่ายตามการใช้งานจริง สมัครได้ที่','De app werkt gratis zonder sleutel. Wil je dat AI de kaarten uitlegt bij jouw vraag? Voeg dan je Anthropic API-sleutel toe. Je betaalt zelf voor wat je gebruikt. Aanmelden kan via','The app is free to use without a key. If you’d like AI to explain the cards for your question, add your Anthropic API key. You pay for what you use. Sign up at'],
-'ai privacy':['key จะเก็บไว้ในเบราว์เซอร์นี้เท่านั้น คำถามและไพ่ของคุณจะถูกส่งให้ Anthropic เมื่อกดตีความไพ่ และเมื่อแอปแปลคำทำนายที่บันทึกไว้เป็นภาษาอื่น','Je sleutel blijft alleen in deze browser. Je vraag en kaarten gaan naar Anthropic als je om uitleg vraagt, en als de app bewaarde lezingen vertaalt.','Your key stays in this browser only. Your question and cards go to Anthropic when you ask for an explanation, and when the app translates saved readings.'],
+'ai privacy':['key จะเก็บไว้ในเบราว์เซอร์นี้เท่านั้น คำถามและไพ่ของคุณจะถูกส่งให้ Anthropic เมื่อกดตีความไพ่ หรือเมื่อคุณเปิดการแปลด้วย AI','Je sleutel blijft alleen in deze browser. Je vraag en kaarten gaan alleen naar Anthropic als je om uitleg vraagt of AI-vertaling aanzet.','Your key stays in this browser only. Your question and cards go to Anthropic only when you ask for an explanation or turn on AI translation.'],
+'ai translate':['แปลคำทำนายที่บันทึกไว้ด้วย AI เมื่อเปลี่ยนภาษา (ใช้เครดิตเล็กน้อย)','Vertaal mijn lezingen met AI als ik van taal wissel (kost een klein beetje tegoed)','Translate my readings with AI when I change language (uses a little credit)'],
 'Your Anthropic API key':['API key ของ Anthropic','Je Anthropic API-sleutel'],'Save key':['บันทึก key','Bewaar sleutel'],'Remove key':['ลบ key','Verwijder sleutel'],'Connected':['เชื่อมต่อแล้ว','Verbonden'],
 'Your API key didn’t work. Check it in AI settings below.':['API key ใช้ไม่ได้ ลองเช็กในตั้งค่า AI ด้านล่างนะ','Je API-sleutel werkt niet. Check hem bij AI-instellingen hieronder.'],
 'Couldn’t explain the cards right now. Try again in a moment.':['ตอนนี้อธิบายไม่ได้ ลองใหม่อีกทีนะ','Lukt nu even niet. Probeer het zo nog eens.'],
@@ -451,6 +452,7 @@ const dutch=x=>{
 const view=r=>{const v={...r,...r.tr?.[trKey(lang)]};if(lang=='th'&&v.q)v.q=v.q.replace(/^(อันนี้|This)\s*:/m,'ทางเลือก A:').replace(/^(อันนั้น|That)\s*:/m,'ทางเลือก B:');if(v.note){v.note=clean(v.note);if(lang=='nl')v.note=dutch(v.note)}return v};
 const needs=r=>!r.tr?.[trKey(lang)]&&((r.q&&r.lang!=lang&&!['Which should I choose?','A general reading'].includes(r.q))||(r.note&&r.noteLang!=lang));
 async function translate(list){
+ if(!canTranslate())return false;
  const sample=await getSample(),target=lang,todo=list.filter(needs).slice(0,6);
  if(!sample||!todo.length)return false;
  const name={th:'Thai',nl:'Dutch',en:'English'}[target];
@@ -966,6 +968,9 @@ async function askApi(prompt){
  if(!text)throw new Error('empty');
  return {text};
 }
+// AI translation of saved readings is the reader's choice, off until they turn it on
+const TKEY='tarot-ai-translate';
+function canTranslate(){if(inClaude)return true;try{return !!getKey()&&localStorage.getItem(TKEY)=='1'}catch(e){return false}}
 const claudeSample=(async()=>{try{return await window.claude.use('sample')}catch(e){return null}})();
 const getSample=async()=>inClaude?claudeSample:getKey()?askApi:null;
 const aiError=e=>t(!inClaude&&/^40[13]$/.test(e.message)?'Your API key didn’t work. Check it in AI settings below.':'Couldn’t explain the cards right now. Try again in a moment.');
@@ -1000,6 +1005,10 @@ function aiBox(){
  if(has){
   const b=el('button',t('Remove key'));b.onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}done()};
   row.append(el('p','✓ '+t('Connected')),b);
+  const lab=el('label','','tr'),c=el('input');c.type='checkbox';c.checked=canTranslate();
+  c.onchange=()=>{try{c.checked?localStorage.setItem(TKEY,'1'):localStorage.removeItem(TKEY)}catch(e){}
+   const r=current;if(c.checked&&r)translate([r]).then(ok=>{if(ok&&current===r){$('#out').textContent='';show(r,$('#out'));reveal()}}).catch(()=>{})};
+  lab.append(c,el('span',t('ai translate')));d.append(lab);
  }else{
   const i=el('input','','follow'),b=el('button',t('Save key'),'go');i.type='password';i.autocomplete='off';i.placeholder=t('Your Anthropic API key');i.setAttribute('aria-label',i.placeholder);
   b.onclick=()=>{const v=i.value.trim();if(!v){i.focus();return}try{localStorage.setItem(KEY,v)}catch(e){}done()};
@@ -1025,7 +1034,7 @@ async function history(pass=0){
    keep(local().filter(x=>x.t!=r.t));mem=mem.filter(x=>x.t!=r.t);a.remove()};
   box.append(a);
  });
- if(pass>3||!all.some(needs))return;
+ if(pass>3||!canTranslate()||!all.some(needs))return;
  const before=all.filter(needs).length;
  const wait=el('p',t('Translating…'));box.prepend(wait);const target=lang;
  try{const ok=await translate(all);if(ok&&target==lang&&!box.hidden)history(all.filter(needs).length<before?pass+1:9);else wait.remove()}

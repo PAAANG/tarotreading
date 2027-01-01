@@ -310,7 +310,7 @@ body main>.copy{bottom:calc(var(--w,100vw)*.127);color:#4a2c1a}
  body main .scroll .row:not(.langs){max-width:400px;margin-inline:auto!important;margin-top:14px;justify-content:center}
  .copy{font-size:12px!important}
 }
-#ai{margin:20px 0 8px;font-size:.95rem}#ai summary{cursor:pointer;text-align:center;padding:8px}#ai a{color:inherit}
+#how,#ai{margin:12px 0 8px;font-size:.95rem}#how ol,#how ul{padding-left:1.3em;margin:8px 0 16px}#how li{margin:6px 0}#how h3{text-align:left}#how summary,#ai summary{cursor:pointer;text-align:center;padding:8px}#ai a{color:inherit}
 </style></head><body>
 <div id="cover"><button id="open"><span>My Tarot</span></button></div>
 <main inert>
@@ -328,6 +328,7 @@ body main>.copy{bottom:calc(var(--w,100vw)*.127);color:#4a2c1a}
 <p id="hint" style="text-align:center"></p>
 <div id="deck"></div>
 <div id="out"></div>
+<div id="how"></div>
 <div id="ai"></div>
 </section>
 <section id="hist" hidden></section>
@@ -470,7 +471,7 @@ function applyLang(){
  $('#q').placeholder=t('q');$('#optA').placeholder=t('optA');$('#optB').placeholder=t('optB');
  document.querySelectorAll('[data-n]').forEach(b=>b.textContent=t(b.dataset.k));
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang==lang));
- aiBox();
+ howBox();aiBox();
 }
 let saved,yesno=false,count=3,order=[],picked=[],mem=[],col=null,busy=false;
 const rnd=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
@@ -968,6 +969,27 @@ async function askApi(prompt){
 const claudeSample=(async()=>{try{return await window.claude.use('sample')}catch(e){return null}})();
 const getSample=async()=>inClaude?claudeSample:getKey()?askApi:null;
 const aiError=e=>t(!inClaude&&/^40[13]$/.test(e.message)?'Your API key didn’t work. Check it in AI settings below.':'Couldn’t explain the cards right now. Try again in a moment.');
+// How to use: [title, steps, ways heading, ways, good-to-know heading, notes, AI note (GitHub only)]
+const HOW={
+en:['How to use My Tarot',['Type your question. You can also leave it empty for a general reading.','Choose how you want to draw.','Tap “Shuffle the deck”.','Think about your question and tap the cards you feel drawn to.','Scroll down to see your cards and the conclusion.','Tap “Explain the cards” to read more.','Want to ask more? Draw up to 3 support cards.'],
+ 'Which one to choose',['1 card: a quick answer or a thought for the day','3 cards: past, present and future','This or That: compare two choices','Yes or No: a short, direct answer'],
+ 'Good to know',['Your readings are in History, where you can open or delete them.','“Save my cards” saves your reading as a picture.','Tap a flag to change the language.','Tarot is for fun and reflection. For health, money or legal questions, ask a professional.'],
+ 'For AI explanations about your own question, add an API key in AI settings below. This is optional.'],
+th:['วิธีใช้ My Tarot',['พิมพ์คำถามของคุณ หรือเว้นว่างไว้เพื่อดูดวงทั่วไป','เลือกแบบที่อยากดู','กด “สับไพ่”','นึกถึงคำถาม แล้วแตะไพ่ใบที่รู้สึกว่าใช่','เลื่อนลงมาดูไพ่และคำสรุป','กด “ตีความไพ่” เพื่ออ่านเพิ่มเติม','อยากถามต่อ จั่วไพ่เสริมได้สูงสุด 3 ใบ'],
+ 'เลือกแบบไหนดี',['ดูไพ่ 1 ใบ: คำตอบสั้น ๆ หรือข้อคิดประจำวัน','ดูไพ่ 3 ใบ: อดีต ตอนนี้ และอนาคต','เลือก A หรือ B: เทียบสองตัวเลือก','ใช่ หรือ ไม่ใช่: คำตอบสั้น ตรงประเด็น'],
+ 'เรื่องน่ารู้',['คำทำนายเก็บไว้ในหน้าประวัติคำทำนาย เปิดดูหรือลบได้','กด “บันทึกคำทำนาย” เพื่อเซฟเป็นรูปภาพ','แตะธงเพื่อเปลี่ยนภาษา','ไพ่ทาโรต์มีไว้เพื่อความสนุกและให้ได้ทบทวนตัวเอง เรื่องสุขภาพ เงิน หรือกฎหมาย ควรปรึกษาผู้เชี่ยวชาญ'],
+ 'ถ้าอยากให้ AI ตีความไพ่ตามคำถามของคุณ ใส่ API key ได้ในตั้งค่า AI ด้านล่าง ไม่ใส่ก็ใช้แอปได้'],
+nl:['Zo gebruik je My Tarot',['Typ je vraag. Je mag hem ook leeg laten voor een algemene lezing.','Kies hoe je wilt trekken.','Tik op “Schud de kaarten”.','Denk aan je vraag en tik op de kaarten die je aanspreken.','Scrol naar beneden voor je kaarten en de conclusie.','Tik op “Wat betekent dit?” om meer te lezen.','Wil je meer vragen? Trek tot 3 steunkaarten.'],
+ 'Welke kies je?',['1 kaart: een snel antwoord of een gedachte voor vandaag','3 kaarten: verleden, nu en toekomst','Dit of dat: vergelijk twee keuzes','Ja of nee: een kort, direct antwoord'],
+ 'Goed om te weten',['Je lezingen staan in Geschiedenis. Daar kun je ze openen of verwijderen.','Met “Download mijn kaarten” bewaar je je lezing als plaatje.','Tik op een vlag om de taal te veranderen.','Tarot is voor de lol en om na te denken. Vraag bij gezondheid, geld of juridische zaken een deskundige.'],
+ 'Wil je AI-uitleg bij je eigen vraag? Voeg dan een API-sleutel toe bij AI-instellingen hieronder. Dit is optioneel.']};
+function howBox(){
+ const box=$('#how'),open=!!box.querySelector('details')?.open,[title,steps,h1,ways,h2,notes,ai]=HOW[lang]||HOW.en,d=el('details');
+ const list=(tag,a)=>{const x=el(tag);a.forEach(s=>x.append(el('li',s)));return x};
+ d.open=open;
+ d.append(el('summary','📖 '+title),list('ol',steps),el('h3',h1),list('ul',ways),el('h3',h2),list('ul',inClaude?notes:[...notes,ai]));
+ box.textContent='';box.append(d);
+}
 function aiBox(){
  const box=$('#ai');box.textContent='';if(inClaude)return;
  const d=el('details'),has=!!getKey(),row=el('div','','row'),link=el('a','Claude Platform');

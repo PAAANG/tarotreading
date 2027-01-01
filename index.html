@@ -394,8 +394,8 @@ const D={
 'Your conclusion':['สรุปไพ่ที่ได้','Conclusie','Conclusion'],'Explain in easy words':['ตีความไพ่','Wat betekent dit?','Explain the cards'],
 'Reading the cards…':['สักครู่นะ กำลังดูให้…','Momentje, ik kijk even…','Hang on, having a look…'],
 'AI settings':['ตั้งค่า AI (ไม่บังคับ)','AI-instellingen (optioneel)','AI settings (optional)'],
-'ai about':['แอปนี้ใช้ได้ฟรีโดยไม่ต้องมี key ถ้าอยากให้ AI ช่วยตีความไพ่ตามคำถามของคุณ ใส่ API key ของ Anthropic ได้ คุณจ่ายตามการใช้งานจริง สมัครได้ที่','De app werkt gratis zonder sleutel. Wil je dat AI de kaarten uitlegt bij jouw vraag? Voeg dan je Anthropic API-sleutel toe. Je betaalt zelf voor wat je gebruikt. Aanmelden kan via','The app is free to use without a key. If you’d like AI to explain the cards for your question, add your Anthropic API key. You pay for what you use. Sign up at'],
-'ai privacy':['key จะเก็บไว้ในเบราว์เซอร์นี้เท่านั้น คำถามและไพ่ของคุณจะถูกส่งให้ Anthropic เมื่อกดตีความไพ่ หรือเมื่อคุณเปิดการแปลด้วย AI','Je sleutel blijft alleen in deze browser. Je vraag en kaarten gaan alleen naar Anthropic als je om uitleg vraagt of AI-vertaling aanzet.','Your key stays in this browser only. Your question and cards go to Anthropic only when you ask for an explanation or turn on AI translation.'],
+'ai about':['แอปนี้สามารถใช้ได้ฟรี โดยที่ไม่ต้องเพิ่ม API key ถ้าคุณต้องการให้ AI ช่วยตีความไพ่ตามคำถามของคุณหรือแปลคำทำนายที่บันทึกไว้เป็นภาษาอื่น Anthropic จะคิดค่าบริการตามการใช้งานจริง (สามารถสมัครได้ที่ {link})','De app werkt gratis zonder sleutel. Wil je dat AI de kaarten uitlegt bij jouw vraag? Voeg dan je Anthropic API-sleutel toe. Je betaalt zelf voor wat je gebruikt. Aanmelden kan via','The app is free to use without a key. If you’d like AI to explain the cards for your question, add your Anthropic API key. You pay for what you use. Sign up at'],
+'ai privacy':['','Je sleutel blijft alleen in deze browser. Je vraag en kaarten gaan alleen naar Anthropic als je om uitleg vraagt of AI-vertaling aanzet.','Your key stays in this browser only. Your question and cards go to Anthropic only when you ask for an explanation or turn on AI translation.'],
 'ai translate':['แปลคำทำนายที่บันทึกไว้ด้วย AI เมื่อเปลี่ยนภาษา (ใช้เครดิตเล็กน้อย)','Vertaal mijn lezingen met AI als ik van taal wissel (kost een klein beetje tegoed)','Translate my readings with AI when I change language (uses a little credit)'],
 'Your Anthropic API key':['API key ของ Anthropic','Je Anthropic API-sleutel'],'Save key':['บันทึก key','Bewaar sleutel'],'Remove key':['ลบ key','Verwijder sleutel'],'Connected':['เชื่อมต่อแล้ว','Verbonden'],
 'Your API key didn’t work. Check it in AI settings below.':['API key ใช้ไม่ได้ ลองเช็กในตั้งค่า AI ด้านล่างนะ','Je API-sleutel werkt niet. Check hem bij AI-instellingen hieronder.'],
@@ -999,8 +999,8 @@ function aiBox(){
  const box=$('#ai');box.textContent='';if(inClaude)return;
  const d=el('details'),has=!!getKey(),row=el('div','','row'),link=el('a','Claude Platform');
  link.href='https://platform.claude.com/';link.target='_blank';link.rel='noopener';
- const about=el('p',t('ai about')+' ');about.append(link);
- d.append(el('summary','🔑 '+t('AI settings')),about,el('p',t('ai privacy')));
+ const [before,after='']=t('ai about').split(/ ?\{link\}/),about=el('p',before+' ');about.append(link,after);
+ d.append(el('summary','🔑 '+t('AI settings')),about);if(t('ai privacy'))d.append(el('p',t('ai privacy')));
  const done=()=>{const r=current;aiBox();if(r){reset();show(r,$('#out'));reveal()}};
  if(has){
   const b=el('button',t('Remove key'));b.onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}done()};

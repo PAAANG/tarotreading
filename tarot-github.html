@@ -975,7 +975,7 @@ const getSample=async()=>inClaude?claudeSample:getKey()?askApi:null;
 const aiError=e=>t(!inClaude&&/^40[13]$/.test(e.message)?'Your API key didn’t work. Check it in AI settings below.':'Couldn’t explain the cards right now. Try again in a moment.');
 // How to use: [title, steps, ways heading, ways, good-to-know heading, notes, AI note (GitHub only)]
 const HOW={
-en:['How to use My Tarot',['Type your question. You can also leave it empty for a general reading.','Choose how you want to draw.','Tap “Shuffle the deck”.','Think about your question and tap the cards you feel drawn to.','Scroll down to see your cards and the conclusion.','Tap “Explain the cards” to read more.','Want to ask more? Draw up to 3 support cards.'],
+en:['How to use My Tarot',['Type your question or share what’s on your mind.','Choose how you want to draw.','Tap “Shuffle the deck”.','Think about your question and tap the cards you feel drawn to.','Scroll down to see your cards and the conclusion.','Tap “Explain the cards” to read more.','Want to ask more? Draw up to 3 support cards.'],
  'Which one to choose',['1 card: a quick answer or a thought for the day','3 cards: past, present and future','This or That: compare two choices','Yes or No: a short, direct answer'],
  'Good to know',['Your readings are in History, where you can open or delete them.','“Save my cards” saves your reading as a picture.','Tap a flag to change the language.','Tarot is for fun and reflection. For health, money or legal questions, ask a professional.'],
  'For AI explanations about your own question, add an API key in AI settings below. This is optional.'],
@@ -983,7 +983,7 @@ th:['วิธีใช้ My Tarot',['พิมพ์คำถามของ�
  'เลือกแบบไหนดี',['ดูไพ่ 1 ใบ: คำตอบสั้น ๆ หรือข้อคิดประจำวัน','ดูไพ่ 3 ใบ: อดีต ตอนนี้ และอนาคต','เลือก A หรือ B: เทียบสองตัวเลือก','ใช่ หรือ ไม่ใช่: คำตอบสั้น ตรงประเด็น'],
  'เรื่องน่ารู้',['คำทำนายเก็บไว้ในหน้าประวัติคำทำนาย เปิดดูหรือลบได้','กด “บันทึกคำทำนาย” เพื่อเซฟเป็นรูปภาพ','แตะธงเพื่อเปลี่ยนภาษา','ไพ่ทาโรต์มีไว้เพื่อความสนุกและให้ได้ทบทวนตัวเอง เรื่องสุขภาพ เงิน หรือกฎหมาย ควรปรึกษาผู้เชี่ยวชาญ'],
  'ถ้าอยากให้ AI ตีความไพ่ตามคำถามของคุณ สามารถใส่ API key ได้ในตั้งค่า AI ด้านล่าง'],
-nl:['Zo gebruik je My Tarot',['Typ je vraag. Je mag hem ook leeg laten voor een algemene lezing.','Kies hoe je wilt trekken.','Tik op “Schud de kaarten”.','Denk aan je vraag en tik op de kaarten die je aanspreken.','Scrol naar beneden voor je kaarten en de conclusie.','Tik op “Wat betekent dit?” om meer te lezen.','Wil je meer vragen? Trek tot 3 steunkaarten.'],
+nl:['Zo gebruik je My Tarot',['Typ je vraag of deel wat je bezighoudt.','Kies hoe je wilt trekken.','Tik op “Schud de kaarten”.','Denk aan je vraag en tik op de kaarten die je aanspreken.','Scrol naar beneden voor je kaarten en de conclusie.','Tik op “Wat betekent dit?” om meer te lezen.','Wil je meer vragen? Trek tot 3 steunkaarten.'],
  'Welke kies je?',['1 kaart: een snel antwoord of een gedachte voor vandaag','3 kaarten: verleden, nu en toekomst','Dit of dat: vergelijk twee keuzes','Ja of nee: een kort, direct antwoord'],
  'Goed om te weten',['Je lezingen staan in Geschiedenis. Daar kun je ze openen of verwijderen.','Met “Download mijn kaarten” bewaar je je lezing als plaatje.','Tik op een vlag om de taal te veranderen.','Tarot is voor de lol en om na te denken. Vraag bij gezondheid, geld of juridische zaken een deskundige.'],
  'Wil je AI-uitleg bij je eigen vraag? Voeg dan een API-sleutel toe bij AI-instellingen hieronder. Dit is optioneel.']};

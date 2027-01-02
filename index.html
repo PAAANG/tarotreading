@@ -648,15 +648,27 @@ th:{N:'มีเรื่องใหม่และโอกาสเริ่�
 nl:{N:'er komen nieuwe kansen en een frisse start',G:'wat je hebt opgebouwd groeit verder',S:'de sfeer is licht en er is succes om trots op te zijn',L:'relaties en mensen om je heen spelen een grote rol',B:'je moet keuzes maken en balans zoeken',W:'het tempo zakt, tijd om te rusten en na te denken',M:'er is beweging en er verandert snel veel',C:'er is wat wrijving of concurrentie',H:'er is iets zwaars waar je rustig doorheen gaat',E:'iets eindigt en maakt ruimte voor iets nieuws',K:'je oefent en wordt duidelijk beter',T:'let op wat je vasthoudt'},
 en:{N:'new chances and a fresh start come in',G:'what you’ve put effort into keeps growing',S:'things feel bright, with success to be proud of',L:'relationships and the people around you matter a lot',B:'you’ll need to make choices and keep your balance',W:'the pace slows, giving you time to rest and rethink',M:'there’s movement and things change quickly',C:'there’s some friction or competition to handle',H:'something feels heavy and takes time to get through',E:'something ends and makes room for the new',K:'you practise and become noticeably better',T:'watch out for what keeps you stuck'}};
 function forecast(r,i){
- const q=String(r.q).split('\n')[0],low=q.toLowerCase(),lg=['th','nl','en'][i];
+ const low=String(r.q).split('\n')[0].toLowerCase();
  const year=(low.match(/20\d\d|25\d\d/)||[])[0];
  const period=year?['ปี '+year,year,year][i]:/ปีหน้า|next year|volgend jaar/.test(low)?['ปีหน้า','volgend jaar','next year'][i]:/ปีนี้|this year|dit jaar/.test(low)?['ปีนี้','dit jaar','this year'][i]:/เดือนหน้า|next month|volgende maand/.test(low)?['เดือนหน้า','volgende maand','next month'][i]:['ช่วงต่อจากนี้','de komende tijd','the time ahead'][i];
- const hit=TOPICS.findIndex(x=>x[0].test(low)),subject=hit>=0?SUBJECT[hit][i]:'';
- const e=r.cards.map(c=>PHASE[lg][c.r?REV[ENERGY[c.i]]:ENERGY[c.i]]),n=r.cards.reduce((s,c)=>s+score(c),0),k=n>0?0:n<0?1:2;
- const head=[`${subject?subject+'ของคุณใน':''}${period}: `,`${subject?subject+' in ':''}${period}: `,`${subject?subject+' in ':''}${period}: `][i];
- const body=r.cards.length==3?[`ช่วงแรก${e[0]} ช่วงกลาง${e[1]} และช่วงท้าย${e[2]}`,`Eerst geldt dat ${e[0]}. Halverwege: ${e[1]}. Later: ${e[2]}.`,`Early on, ${e[0]}. Midway, ${e[1]}. Later, ${e[2]}.`][i]:e[0]+(i?'.':'');
- const all=[['โดยรวมเป็นช่วงที่ดี กล้าคว้าโอกาสได้เลย','โดยรวมท้าทายอยู่บ้าง ค่อย ๆ ไปและเตรียมตัวไว้','โดยรวมมีทั้งขึ้นและลง สิ่งที่คุณเลือกจะสำคัญมาก'],['Alles bij elkaar een goede periode, dus grijp je kansen.','Alles bij elkaar best uitdagend; ga rustig en bereid je voor.','Alles bij elkaar ups en downs; jouw keuzes tellen.'],['Overall it’s a good stretch, so take your chances.','Overall it’s a challenging one, so go steadily and be prepared.','Overall there are ups and downs, and your choices count.']][i][k];
- return head.charAt(0).toUpperCase()+head.slice(1)+body+' '+all;
+ const v=r.cards.map(score),n=v.reduce((x,y)=>x+y,0),k=n>0?0:n<0?1:2,d=r.cards.length<3||v[2]==v[0]?2:v[2]>v[0]?0:1;
+ const set=c=>c.r?REVT[['th','nl','en'][i]][c.i<22?4:Math.floor((c.i-22)/14)]:[TH,NL,EN][i][ENERGY[c.i]];
+ const ti={1:1,2:2,3:3,5:5,8:8,9:9}[TOPICS.findIndex(x=>x[0].test(low))],about=ti!=null?SUBJECT[ti][i]+['ใน',' in ',' in '][i]+period:period;
+ const first=[[`${about} โดยรวมเป็นช่วงที่ดีสำหรับคุณ`,`${about} มีความท้าทาย ต้องค่อย ๆ ไป`,`${about} มีทั้งขึ้นและลง การเลือกของคุณสำคัญมาก`],[`Alles bij elkaar ziet ${about} er goed uit voor je.`,`Alles bij elkaar vraagt ${about} om geduld.`,`Alles bij elkaar kent ${about} ups en downs.`],[`Overall, ${about} looks good for you.`,`Overall, ${about} asks for patience.`,`Overall, ${about} has ups and downs.`]][i][k]+
+  [[' และช่วงท้ายดีกว่าช่วงแรก',' แต่ช่วงท้ายต้องระวังมากขึ้น',''],[' Het einde is sterker dan het begin.',' Wees aan het einde extra voorzichtig.',''],[' It ends stronger than it starts.',' Take more care towards the end.','']][i][d];
+ // a question about one area gets that area over time; a general one gets the main areas
+ const hit=TOPICS.findIndex(x=>x[0].test(low)),theme={1:3,2:1,3:0,5:1,8:2,9:1}[hit];
+ let lines;
+ if(theme!=null){
+  const seen=new Set();
+  lines=r.cards.map((c,j)=>{let line=set(c)[theme];if(seen.has(line))line=meaning(c);seen.add(line);
+   return (r.cards.length==3?[['ช่วงต้น','ช่วงกลาง','ช่วงท้าย'],['Eerst','Halverwege','Later'],['Early on','Midway','Later']][i][j]:THEMES[theme][i])+': '+line});
+ }else{
+  // each area follows the card of its own suit (cups: love, wands: work, pentacles: money)
+  const pick=(suit,other)=>r.cards.find(c=>c.i>=22&&Math.floor((c.i-22)/14)==suit)||r.cards[Math.min(other,r.cards.length-1)];
+  lines=[[0,pick(1,0)],[1,pick(0,1)],[2,pick(3,2)],[4,r.cards[Math.min(1,r.cards.length-1)]]].map(([t,c])=>THEMES[t][i]+': '+set(c)[t]);
+ }
+ return [first.charAt(0).toUpperCase()+first.slice(1),...lines].join('\n');
 }
 // answers what / why / how / who / when questions from the card's energy
 const WHAT={th:{N:'อยากเริ่มอะไรใหม่ ๆ แต่ยังไม่ได้เริ่ม',G:'สิ่งที่คุณอยากให้เติบโตแต่ยังช้าไป',S:'ความคาดหวังเรื่องความสำเร็จและการยอมรับ',L:'ความสัมพันธ์และการอยากมีคนเข้าใจ',B:'การต้องเลือกหรือจัดสมดุลหลายอย่าง',W:'การรอคอยและความรู้สึกว่าทุกอย่างหยุดนิ่ง',M:'ความเปลี่ยนแปลงและจังหวะชีวิตที่ไม่แน่นอน',C:'การแข่งขันหรือความขัดแย้งกับคนรอบตัว',H:'ความกังวลหรือเรื่องหนักใจที่ค้างอยู่',E:'สิ่งเดิม ๆ ที่ถึงเวลาปล่อยแล้ว',K:'งานหรือกิจวัตรซ้ำ ๆ ที่ต้องใช้วินัย',T:'สิ่งที่ติดอยู่จนรู้สึกออกไม่ได้'},
@@ -1119,5 +1131,5 @@ mute.onclick=()=>{quiet=!quiet;if(quiet)shuffleClip.pause();try{localStorage.set
 $('#open').onclick=()=>{const c=$('#cover');if(c.classList.contains('lift'))return;c.classList.add('lift');setTimeout(()=>{c.classList.add('opening');sparks($('#open'),45);$('main').inert=false;setTimeout(()=>c.remove(),1800)},950)};
 
 for(const at of ['main','#cover']){const c=document.createElement('small');c.className='copy';c.textContent='© 2026 Paeng. All rights reserved.';document.querySelector(at)?.append(c)}
-</script><script>document.querySelectorAll('.copy').forEach(e=>e.textContent+=' · v11')</script><img src="https://puppadaa.goatcounter.com/count?p=/tarotreading/" alt="" aria-hidden="true" width="1" height="1" style="position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none">
+</script><script>document.querySelectorAll('.copy').forEach(e=>e.textContent+=' · v12')</script><img src="https://puppadaa.goatcounter.com/count?p=/tarotreading/" alt="" aria-hidden="true" width="1" height="1" style="position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none">
 </body></html>
